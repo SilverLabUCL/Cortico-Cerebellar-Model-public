@@ -554,6 +554,8 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	else if(para.intrfflag==2) {
 		para.actfuncflag_GC=2;
 		para.activation_function_GC = "linear";
+		para.gocmodeflag=0;
+		para.GoC_mode= "OFF";
 	}
     if(para.simplemapflag==1)	{
 		para.Ngc=para.Nmf=para.Ncx;

@@ -351,7 +351,7 @@ int main (int argc, char* argv[]) {
 		// set loop parameter
 		para.closedloop=1;		// closed loop
 		para.testphaseflag=0;	// no noise
-		if(para.LRflag=1) 	para.RKflag=1;		// Runke-Kutta integration for DELTA
+		if(para.LRflag==1) 	para.RKflag=1;		// Runke-Kutta integration for DELTA
 		else 				para.RKflag=0;		// Euler integration for RLS
 		log_file << "\t \t \t RLS/DELTA learning phase"<< "\t RKflag = "<< para.RKflag <<  "\t testphaseflag = "<< para.testphaseflag << " \t closedloop = "<< para.closedloop << std::endl;
 		RMSE_train=para.error_signed_train=0;

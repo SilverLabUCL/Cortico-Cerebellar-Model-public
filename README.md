@@ -81,7 +81,7 @@ REP/
 ├── fig_RNN_scan_release.m        # MATLAB: analysis + plots, RNN_only parameter sweeps
 ├── fig_RNN_FFL_scan_release.m    # MATLAB: analysis + plots, RNN+FFL parameter sweeps
 ├── fig_multi_scan_release.m      # MATLAB: analysis + plots combining several structs
-├── fig_Wout_2S_1N_release.m      # MATLAB: recreates Supplementary Fig. 2
+├── fig_Wout_2S_1N_release.m      # MATLAB: recreates Extended Data Fig. 2
 ├── findIntersect.m               # MATLAB: helper (stability margins from Floquet analysis)
 ├── figure_sim_commands.txt       # console commands for the simulations of each figure
 ├── Dockerfile
@@ -293,7 +293,7 @@ Learning Toolbox.
 | `fig_RNN_scan_release.m` | Analyses and plots **RNN_only parameter sweeps** (e.g. test command 3). Averages measures extracted from the simulations over multiple realisations and plots, for example, average output errors, principal angles, norms and Floquet multipliers in multiple panels. Reads the struct created by `read_simulations_release.m`. |
 | `fig_RNN_FFL_scan_release.m` | Same as `fig_RNN_scan_release.m`, for **RNN+FFL** sweeps (e.g. test command 4). |
 | `fig_multi_scan_release.m` | Data analysis and plotting from **several structs**, allowing multiple curves in the same panel. |
-| `fig_Wout_2S_1N_release.m` | Recreates **Supplementary Fig. 2**. The command to run it is provided in the figshare archive together with the other figure commands. |
+| `fig_Wout_2S_1N_release.m` | Recreates **Extended Data Fig. 2**. The command to run it is provided in the figshare archive together with the other figure commands. |
 | `findIntersect.m` | Helper routine used by the plotting scripts to find the stability margins obtained from the Floquet analysis. |
 
 ### Example calls
@@ -341,7 +341,7 @@ fig_multi_scan_release('data', MAT_STRUCT_1, MAT_STRUCT_2, 'RMSE log axis', [1e-
 ## 9. Reproducing the paper
 
 The file **`figure_sim_commands.txt`** lists the console commands used for the simulations of
-each figure in the paper. The commands to generate Supplementary Fig. 2 with
+each figure in the paper. The commands to generate Extended Data Fig. 2 with
 `fig_Wout_2S_1N_release.m` are provided in the figshare archive ([Section 10](#10-code-and-data-availability)).
 
 | Figure | Data (figshare) | MATLAB script |
@@ -395,7 +395,7 @@ All simulations were run on a Lenovo ThinkPad P14s Gen 5 (Intel Core Ultra 7 155
 | Test simulation 3 | ~6 min |
 | Test simulation 4 | ~8 min |
 | Typical full parameter sweep (50 repetitions), RNN_only or RNN+FFL, **without** Floquet multipliers | ~1 hour |
-| Typical full parameter sweep (50 repetitions), RNN_only or RNN+FFL, **with** Floquet multipliers | ~8 hours |
+| Typical full parameter sweep (50 repetitions), RNN_only or RNN+FFL, **with** Floquet multipliers | ~10 hours |
 | Fig. 8 (the most complex architecture, Fig. 8g, including Floquet multipliers) | ~50 hours |
 
 Disk space: small; the whole repository including the simulated data is typically smaller than 50 MB.

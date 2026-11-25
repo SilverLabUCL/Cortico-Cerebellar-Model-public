@@ -34,7 +34,7 @@ inline double phi_relu(double x, double a){
 }
 
 ///////////////////////////////////
-// log(1+exp(x)) function
+// log(1+exp(ax))/a function
 ///////////////////////////////////
 inline double phi_softplus(double x, double a) {
     double z = a * x;
@@ -46,21 +46,19 @@ inline double phi_softplus(double x, double a) {
 }
 
 ///////////////////////////////////
-// exp(x)/(1+exp(x)) function
+// 1/(1+exp(-ax)) function
 ///////////////////////////////////
 inline double inv_logit(double x, double a) {
-    double z = a * x;
-    const double LIMIT = 40.0;
-	if (z > LIMIT) return x;
-	if (z < -LIMIT) return std::exp(z) / a;
-    if (z >= 0) {
-        double ez = std::exp(-z);
-        return 1.0 / (1.0 + ez);
-    } else {
-        double ez = std::exp(z);
+    const double z = a * x;
+
+    if (z >= 0.0) {
+        return 1.0 / (1.0 + std::exp(-z));
+    }
+
+    const double ez = std::exp(z);
         return ez / (1.0 + ez);
     }
-}
+
 
 ///////////////////////////////////
 // nearestSPD : computes the the nearest (in Frobenius norm) Symmetric Positive Definite matrix to RHO

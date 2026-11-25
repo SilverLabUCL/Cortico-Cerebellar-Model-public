@@ -7,7 +7,6 @@ ERRoutlierflag=1; sNflag=0; anglesflag=0;angles_signal_noiseflag=0;angles_noise_
 saveflag=0;xlogflag=0;ERRdistrbflag=0;pranglesflag=0;stabmarginflag=0;Rflag=0;indvsineprodflag=0;fullsineprodflag=0;sparsestatsflag=0;
 compactflag=0;markeroffflag=0;
 filenamestr='';
-Xanglestr='cereb';
 Xangleidx=[2,1];
 outlthr=1;
 FMcutoff=1.0;
@@ -132,14 +131,6 @@ while argidx<=length(varargin)
         ERRoutlierflag = 1;
         outlthr=varargin{argidx+1};
         argidx=argidx+2;
-    elseif strcmpi( varargin{argidx}, 'X axis angle') || strcmpi( varargin{argidx}, 'X angle')
-        Xangleflag=1;
-        Xanglestr=varargin{argidx+1};
-        Xangleidx=varargin{argidx+2};
-        if( length(Xangleidx)~=2)
-            error('length(Xangleidx) must be 2');
-        end
-        argidx=argidx+3;
     elseif strcmpi( varargin{argidx}, 'markers off' ) || strcmpi( varargin{argidx}, 'marker off' )
         markeroffflag=1;
         argidx=argidx+1;
@@ -239,6 +230,8 @@ elseif(learnflag==124)
 elseif(learnflag==128)
     X=acosd(parameters.rho_Wfb12);
     Xstr='angle Wfb12';
+    Xangleflag=1;
+    Xangleidx=[1 3];
     savestr='rho12';
 elseif(learnflag==129)
     X=unique(parameters.sigAmp_intf);
@@ -253,6 +246,8 @@ elseif(learnflag==131)
 elseif(learnflag==132)
     X=acosd(parameters.rho_Wfb13);
     Xstr='angle Wfb13';
+    Xangleflag=1;
+    Xangleidx=[1 4];
     savestr='rho13';
 end
 
@@ -316,9 +311,6 @@ for i=1:(2*Ncomp+10)
 end
 %% uses angles as x-axis
 if(Xangleflag==1)
-    if(Xangleidx(2)>Xangleidx(1))
-        Xangleidx=flip(Xangleidx);
-    end
 
     X=FFL.ANGLES_avrg(:,Xangleidx(1)+1,Xangleidx(2)+1);
     Xstr=['Angle ', labels_str{Xangleidx(1)+1,Xangleidx(2)+1}];

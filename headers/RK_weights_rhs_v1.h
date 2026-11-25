@@ -59,7 +59,6 @@ int RK_cortex_weights_rhs(double t, const double X[], double dX_dt[], void *para
 	r2=r2/double(para.Ncx);
 
 	// update the output weights
-	//~ double lr_normalized = para.delta_eta / (para.tau_avrg * r2);
 	double lr_normalized = para.delta_eta *para.lambda/ r2;
 	double eta_error = lr_normalized * para.error_signed_train;
 
