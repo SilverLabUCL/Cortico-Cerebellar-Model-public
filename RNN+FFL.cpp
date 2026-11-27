@@ -19,7 +19,7 @@ namespace po = boost::program_options;
 #include "headers/RLS_step_FFL_v3.h"
 #include "headers/calc_FT_v7.h"
 #include "headers/calc_floquet_RK_vector_v1.h"
-#include "headers/calc_artificial_overtones_v4.h"
+#include "headers/calc_artificial_inputs_v4.h"
 #include "headers/LS_solution_v4.h"
 #include "headers/adjust_thresholds_gains_v2.h"
 #include "headers/generate_weights_v3.h"
@@ -482,8 +482,8 @@ int main (int argc, char* argv[]) {
 		log_file << "\t \t \t Pre-Fourier analysis" << std::endl;
 		FTcomp FT_TRANS_comp_ctx;
 		calc_FT(RATES_FTtrans, FT_TRANS_comp_ctx, para, para.Tmax_trans,"cereb");
-		log_file << "\t \t \t Calculate artificial overtones" << std::endl;
-		calc_artificial_overtones(FT_TRANS_comp_ctx, para, np, json_measures);
+		log_file << "\t \t \t Calculate artificial artificial inputs" << std::endl;
+		calc_artificial_inputs(FT_TRANS_comp_ctx, para, np, json_measures);
 	}
 
 	//	*************************

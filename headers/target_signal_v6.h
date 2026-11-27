@@ -108,7 +108,7 @@ void target_signal(netpara &para, nlohmann::json &json_parameters,  std::ofstrea
 		}
 		// frequencies
 		for(int j= 0; j < Ncomp; j++) {
-			freq(j)=double(j+1)*para.lambda;		// overtones = integer multiple of base frequency
+			freq(j)=double(j+1)*para.lambda;		// artificial inputs = integer multiple of base frequency
 		}
 		// interference frequencies
 		for(int j= 0; j < Ncomp_intf; j++) {

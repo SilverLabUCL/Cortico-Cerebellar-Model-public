@@ -36,7 +36,7 @@ arma::vec complement_multiD(arma::mat y, const arma::vec rho) {
 		z = y_dual * rho + sqrt(sigma2) * y_perp;
 	}
 	else{
-		std::cerr << "Warning: Correlations for generating overtones are impossible, sigma2 = " << sigma2 << std::endl;
+		std::cerr << "Warning: Correlations for generating artificial inputs are impossible, sigma2 = " << sigma2 << std::endl;
 		z = y_dual * rho ;
 	}
 	return z;
@@ -91,10 +91,10 @@ arma::mat nearestCorrPSD_simple(const arma::mat& R_original, const arma::umat& m
 	return R_adjusted;
 }
 
-void calc_artificial_overtones(FTcomp &FT_TRANS_comp_ctx, netpara &para, int np, nlohmann::json &json_measures){
+void calc_artificial_inputs(FTcomp &FT_TRANS_comp_ctx, netpara &para, int np, nlohmann::json &json_measures){
 
 	para.Intf_weights=arma::zeros<arma::mat>(para.Ncx,para.Ncomp_intf);
-	// one overtone with relationship between overtone and fundamental sine components free
+	// one artificial input with relationship between artificial input and fundamental sine components free
 	if(para.Ncomp_intf==2){
 
 		arma::vec rho_tmp={para.rho_Wfb12};
@@ -113,7 +113,7 @@ void calc_artificial_overtones(FTcomp &FT_TRANS_comp_ctx, netpara &para, int np,
 		}
 	}
 
-	// one signal frequency, two overtones
+	// one signal frequency, two artificial inputs
 	if(para.Ncomp_intf==3 && para.Ncomp==1){
 		// extract existing correlations
 		arma::mat spann_vec_RNN(para.Ncx,2*para.Ncomp);
@@ -145,9 +145,9 @@ void calc_artificial_overtones(FTcomp &FT_TRANS_comp_ctx, netpara &para, int np,
 				mask(i,j)=1;
 			}
 		}
-		mask(0,2)=1;	// fix correlation between cosine and 1st overtone cosine (para.rho_Wfb12)
+		mask(0,2)=1;	// fix correlation between cosine and 1st artificial input cosine (para.rho_Wfb12)
 		mask(2,0)=1;
-		mask(0,3)=1;	// fix correlation between cosine and 2st overtone cosine (para.rho_Wfb13)
+		mask(0,3)=1;	// fix correlation between cosine and 2st artificial input cosine (para.rho_Wfb13)
 		mask(3,0)=1;
 
 		// Adjust to nearest PSD correlation matrix
@@ -173,7 +173,7 @@ void calc_artificial_overtones(FTcomp &FT_TRANS_comp_ctx, netpara &para, int np,
 			for(size_t j= 0; j < rho_tmp2.n_elem-1; j++){
 				spann_vec_RNN_intf1(i,j)=FT_TRANS_comp_ctx.S_total_sqN(i,j+1);		// RNN spanning vectors
 			}
-			spann_vec_RNN_intf1(i,2)=Intf_vec_tmp(i);								// 1st overtone spanning vector
+			spann_vec_RNN_intf1(i,2)=Intf_vec_tmp(i);								// 1st artificial input spanning vector
 		}
 		arma::vec Intf_vec_tmp2 = complement_multiD(spann_vec_RNN_intf1, rho_tmp2);
 
@@ -184,7 +184,7 @@ void calc_artificial_overtones(FTcomp &FT_TRANS_comp_ctx, netpara &para, int np,
 		}
 	}
 
-	// two signal frequencies, two overtones
+	// two signal frequencies, two artificial inputs
 	if(para.Ncomp_intf==4 && para.Ncomp==2){
 		// extract existing correlations
 		arma::mat spann_vec_RNN(para.Ncx,2*para.Ncomp);
@@ -215,9 +215,9 @@ void calc_artificial_overtones(FTcomp &FT_TRANS_comp_ctx, netpara &para, int np,
 				mask(i,j)=1;
 			}
 		}
-		mask(0,4)=1;	// fix correlation between cosine and 1st overtone cosine (para.rho_Wfb12)
+		mask(0,4)=1;	// fix correlation between cosine and 1st artificial input cosine (para.rho_Wfb12)
 		mask(4,0)=1;
-		mask(0,5)=1;	// fix correlation between cosine and 2st overtone cosine (para.rho_Wfb13)
+		mask(0,5)=1;	// fix correlation between cosine and 2st artificial input cosine (para.rho_Wfb13)
 		mask(5,0)=1;
 
 		// Adjust to nearest PSD correlation matrix
@@ -243,7 +243,7 @@ void calc_artificial_overtones(FTcomp &FT_TRANS_comp_ctx, netpara &para, int np,
 			for(int j= 0; j < 2*para.Ncomp; j++){
 				spann_vec_RNN_intf1(i,j)=FT_TRANS_comp_ctx.S_signal_sqN(i,j);
 			}
-			spann_vec_RNN_intf1(i,4)=Intf_vec_tmp[i];								// 1st overtone spanning vector
+			spann_vec_RNN_intf1(i,4)=Intf_vec_tmp[i];								// 1st artificial input spanning vector
 		}
 
 		arma::vec Intf_vec_tmp2 = complement_multiD(spann_vec_RNN_intf1, rho_tmp2);

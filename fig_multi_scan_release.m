@@ -7,7 +7,7 @@ ERRoutlierflag=1; sNflag=0; normflag=0;
 maxsineprodflag=0;saveflag=0;xlogflag=0;pranglesflag=0;stabmarginflag=0;indvsineprodflag=0;fullsineprodflag=0;
 compactflag=0;labelsflag=0;
 filenamestr='';
-outlthr=1;
+outlthr=Inf;
 FMcutoff=1.0;
 maxprang=60;
 alldata=[];
@@ -201,7 +201,7 @@ elseif(learnflag==113)
     savestr='g';
 elseif(learnflag==114)
     X=unique(parameters.delta_eta);
-    Xstr='eta';
+    Xstr='\delta_\eta';
     xlogflag=1;
 elseif(learnflag==117)
     X=parameters.Ngc;
@@ -230,6 +230,8 @@ elseif(learnflag==124)
 elseif(learnflag==128)
     X=acosd(parameters.rho_Wfb12);
     Xstr='angle Wfb12';
+    % Xangleflag=1;
+    % Xangleidx=[1 3];
     savestr='rho12';
 elseif(learnflag==129)
     X=unique(parameters.sigAmp_intf);
@@ -239,7 +241,7 @@ elseif(learnflag==129)
 elseif(learnflag==131)
     X=unique(parameters.GCgain);
     Xstr='GC gain';
-    savestr='GC gain';
+    savestr='GCgain';
     xlogflag=1;
 elseif(learnflag==132)
     X=acosd(parameters.rho_Wfb13);

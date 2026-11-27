@@ -133,20 +133,20 @@ void calc_FT(arma::mat RATE, FTcomp &Cmp, netpara &para, int FT_tsteps, std::str
 	int Ncomp_noise;
 
 	if (modeflag== "ctx") {
-		// linear RNN without artificial overtones
+		// linear RNN without artificial inputs
 		if(para.actfuncflag==1 && para.intrfflag==0)		Ncomp_noise=0;
-		// linear RNN with artificial overtones
+		// linear RNN with artificial inputs
 		else if(para.actfuncflag==1 && para.intrfflag==1)	Ncomp_noise=(para.Ncomp_intf-1);
 		// non-linear tanh RNN
 		//~ else if(para.actfuncflag==0)	Ncomp_noise=6;
 		else if(para.actfuncflag==0)	Ncomp_noise=para.Ncomp_noise_RNN;
 	}
     else if (modeflag == "cereb"){
-		// linear GCs without artificial overtones
+		// linear FFL without artificial inputs
 		if(para.actfuncflag_GC==2 && para.intrfflag==0)			Ncomp_noise=1;
-		// linear GCs with artificial overtones
+		// linear FFL with artificial inputs
 		else if(para.actfuncflag_GC==2 && para.intrfflag==2)	Ncomp_noise=para.Ncomp_intf-1;
-		// non-linear GCs
+		// non-linear FFL
 		else Ncomp_noise=para.Ncomp_noise;
 	}
 	else {std::cerr <<"Bad modeflag string in 'calc_FT'. \n";exit(EXIT_FAILURE);}

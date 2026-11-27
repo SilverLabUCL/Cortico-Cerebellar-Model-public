@@ -2,88 +2,94 @@
 MAIN FIGURES
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig 1 first row
-time ./RNN_only.out --learnmode scan_lambda --Ncomp 1 --Nreal 30 --seed -1 --Floquet ON
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 1 --fc_avrg 0.5 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON
+./RNN_only.out --learnmode scan_lambda --Ncomp 1 --Nreal 50 --seed -1 --Floquet ON
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 1 --fc_avrg 0.5 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
 
 Fig 1 second row
-time ./RNN_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 30 --seed -1 --Floquet ON
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.5 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON
+./RNN_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 50 --seed -1 --Floquet ON
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.5 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
 
-Fig 1 example traces
-time ./RNN_only.out --learnmode cortex --Ncomp 3  --seed -1
-time ./RNN+FFL.out --learnmode cerebellum --Ncomp 3 --fc_avrg 0.5 --seed -1 --GoC_mode MFSD
+Fig 1 example traces 1Hz
+./RNN_only.out --learnmode cortex --Ncomp 3  --seed -1 --lambda 1
+./RNN+FFL.out --learnmode cerebellum --Ncomp 3 --fc_avrg 0.5 --seed -1  --lambda 1 --GoC_mode MFSD
+
+Fig 1 example traces 10Hz
+./RNN_only.out --learnmode cortex --Ncomp 3  --seed -1 --lambda 10
+./RNN+FFL.out --learnmode cerebellum --Ncomp 3 --fc_avrg 0.5 --seed -1  --lambda 10 --GoC_mode MFSD
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig 2
-time ./RNN_only.out --learnmode none --Ncomp 1 --Nreal 1 --seed -1 --lambda 10 --Floquet OFF --activation_function linear
-time ./RNN_only.out --learnmode none --Ncomp 1 --Nreal 1 --seed -1 --lambda 10 --Floquet OFF --activation_function tanh
-time ./RNN+FFL.out --learnmode none --Ncomp 1 --Nreal 1 --seed -1 --lambda 10 --Floquet OFF --activation_function tanh
+./RNN_only.out --learnmode none --Ncomp 1 --Nreal 1 --seed -1 --lambda 10 --Floquet OFF --activation_function linear
+./RNN_only.out --learnmode none --Ncomp 1 --Nreal 1 --seed -1 --lambda 10 --Floquet OFF --activation_function tanh
+./RNN+FFL.out --learnmode none --Ncomp 1 --Nreal 1 --seed -1 --lambda 10 --Floquet OFF --activation_function tanh
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig 3
-time ./RNN_only.out --learnmode none --Ncomp 3 --Nreal 1 --seed -1 --lambda 10 --Floquet OFF --activation_function tanh
-time ./RNN+FFL.out --learnmode none --Ncomp 3 --Nreal 1 --seed -1 --lambda 10 --Floquet OFF --activation_function tanh
+./RNN_only.out --learnmode none --Ncomp 3 --Nreal 1 --seed -1 --lambda 10 --Floquet OFF --activation_function tanh
+./RNN+FFL.out --learnmode none --Ncomp 3 --Nreal 1 --seed -1 --lambda 10 --Floquet OFF --activation_function tanh
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig 5 first row
-time ./RNN+FFL.out --learnmode scan_rho_Wfb12 --interference_signal GCs --Ncomp 1 --Ncomp_intf 2 --lambda 10 --Nreal 20 --seed -1 --Floquet ON --activation_function_GC linear --activation_function linear --g 0.75 --GoC_mode OFF
+./RNN+FFL.out --learnmode scan_rho_Wfb12 --interference_signal GCs --Ncomp 1 --Ncomp_intf 2 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --activation_function_GC linear --activation_function linear --g 0.75 --GoC_mode OFF
 
 Fig 5 second row
-time ./RNN+FFL.out --learnmode scan_rho_Wfb12 --interference_signal GCs --Ncomp 1 --Ncomp_intf 3 --lambda 10 --Nreal 20 --seed -1 --Floquet ON --activation_function_GC linear --activation_function linear --rho_Wfb13 0.8 --g 0.75 --GoC_mode OFF
+./RNN+FFL.out --learnmode scan_rho_Wfb12 --interference_signal GCs --Ncomp 1 --Ncomp_intf 3 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --activation_function_GC linear --activation_function linear --rho_Wfb13 0.8 --g 0.75 --GoC_mode OFF
 
 Fig 5 third row
-time ./RNN+FFL.out --learnmode scan_gain --interference_signal GCs --Ncomp 1 --Ncomp_intf 3 --lambda 10 --Nreal 20 --seed -2 --Floquet ON --activation_function_GC linear --activation_function linear --rho_Wfb12 0.5 --rho_Wfb13 0.7 --g 0.75 --GoC_mode OFF
+./RNN+FFL.out --learnmode scan_gain --interference_signal GCs --Ncomp 1 --Ncomp_intf 3 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --activation_function_GC linear --activation_function linear --rho_Wfb12 0.5 --rho_Wfb13 0.7 --g 0.75 --GoC_mode OFF
 
 Fig 5 cortical control
-time ./RNN_only.out --learnmode scan_rho_Wfb12 --Ncomp 1 --lambda 10 --Nreal 2 --seed -1 --Floquet ON --activation_function linear --g 0.75
+./RNN_only.out --learnmode scan_rho_Wfb12 --Ncomp 1 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --activation_function linear --g 0.75
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig. 6
-time ./cortex_cereb.out --learnmode scan_sigAmp_intf --interference_signal GCs --Ncomp 1 --Ncomp_intf 2 --lambda 10 --Nreal 10 --seed -1 --Floquet OFF --activation_function_GC linear --rho_Wfb12 0.50 --GoC_mode OFF
+./RNN_only.out --learnmode scan_sigAmp_intf --Ncomp 1 --lambda 10 --Nreal 50 --seed -1 --Floquet OFF --activation_function linear --g 0.75
+./RNN+FFL.out --learnmode scan_sigAmp_intf --interference_signal GCs --Ncomp 1 --Ncomp_intf 2 --lambda 10 --Nreal 50 --seed -1 --Floquet OFF --activation_function linear --activation_function_GC linear --rho_Wfb12 0.50 --GoC_mode OFF --g 0.75
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig 7a-c
-time ./RNN_only.out --learnmode scan_lambda --Ncomp 1 --Nreal 30 --seed -1 --Floquet ON
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 1 --fc_avrg 0.25 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 1 --fc_avrg 0.5 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 1 --fc_avrg 0.75 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON
+./RNN_only.out --learnmode scan_lambda --Ncomp 1 --Nreal 50 --seed -1 --Floquet ON
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 1 --fc_avrg 0.25 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 1 --fc_avrg 0.5 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 1 --fc_avrg 0.75 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
 
 Fig 7d-f
-time ./RNN_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 30 --seed -1 --Floquet ON
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.25 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.5 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.75 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON
+./RNN_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 50 --seed -1 --Floquet ON
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.25 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.5 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.75 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
 
 Fig. 7g-i
-time ./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON 
+./RNN_only.out --learnmode scan_fcoding_dummy --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --Floquet OFF
+./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON 
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig 8
-RNN
-time ./corte_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 5 --seed -1 --Floquet ON --LRule DELTA --T_learn 500 --Ncx 300 --delta_eta 20 --noise constant 
-hetRNN
-time ./corte_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 5 --seed -1 --Floquet ON --tau_mode ON --LRule DELTA --T_learn 500 --Ncx 300 --delta_eta 20 --noise constant 
-noGoC RNN+FFL
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 5 --seed -1 --Floquet ON --GoC_mode OFF --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 300 --delta_eta 20 --noise constant 
-RNN+FFL
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 5 --seed -1 --Floquet ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 300 --delta_eta 20 --noise constant 
-1:4 RNN+FFL
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 5 --seed -1 --Floquet ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
-RNN+tauFFL
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 5 --seed -1 --Floquet ON --taugc_mode ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
+a) RNN
+./RNN_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 50 --seed -1 --Floquet ON --LRule DELTA --T_learn 500 --Ncx 300 --delta_eta 20 --noise constant
+b) hetRNN
+./RNN_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 50 --seed -1 --Floquet ON --tau_mode ON --LRule DELTA --T_learn 500 --Ncx 300 --delta_eta 20 --noise constant 
+c) noGoC RNN+FFL
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --GoC_mode OFF --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 300 --delta_eta 20 --noise constant
+d) RNN+FFL
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 300 --delta_eta 20 --noise constant
+e) 1:4 RNN+FFL
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
+f) RNN+tauFFL
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --taugc_mode ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant
 hetRNN+FFL
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 5 --seed -1 --Floquet ON --tau_mode ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --tau_mode ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
 hetRNN+tauFFL
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 5 --seed -1 --Floquet ON --tau_mode ON --taugc_mode ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
-hetRNN+hettauFFL
-time ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 5 --seed -1 --Floquet ON --tau_mode ON --taugc_mode HETERO --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --tau_mode ON --taugc_mode ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
+g) hetRNN+hettauFFL
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --tau_mode ON --taugc_mode HETERO --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 SUPPLEMENTARY FIGURES
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig S1
-time ./RNN+FFL.out --learnmode scan_fcoding --Ncomp 1 --lambda 10 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON
-time ./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 30 --seed -1 --GoC_mode MFSD --Floquet ON
+./RNN+FFL.out --learnmode scan_fcoding --Ncomp 1 --lambda 10 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
+./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig S2 (matlab script)
@@ -92,5 +98,23 @@ fig_Wout_2S_1N_release('Nangle',[15 35 90],'plot 1D','vn',1.1);
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig S3
-time ./RNN_only.out --learnmode scan_lambda --Ncomp 1 --Nreal 30 --seed -1 --Floquet ON --activation_function linear
-time ./RNN_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 30 --seed -1 --Floquet ON --activation_function linear
+./RNN_only.out --learnmode scan_lambda --Ncomp 1 --Nreal 50 --seed -1 --Floquet OFF --activation_function linear
+./RNN_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 50 --seed -1 --Floquet OFF --activation_function linear
+
+------------------------------------------------------------------------------------------------------------------------------------------------
+Fig S4 (coding level)
+
+c) noGoC RNN+FFL
+./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --GoC_mode OFF --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 300 --delta_eta 20 --noise constant
+
+d) RNN+FFL
+./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 300 --delta_eta 20 --noise constant
+
+e) 1:4 RNN+FFL
+./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant
+
+f) RNN+tauFFL
+./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --taugc_mode ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant
+
+g) hetRNN+hettauFFL
+./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --tau_mode ON --taugc_mode HETERO --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant

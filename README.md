@@ -203,7 +203,7 @@ record of which stage of the program is currently executing. A new run overwrite
 ## 6. Test simulations
 
 Run these from the repository root after compiling (and after `export OMP_NUM_THREADS=6`).
-All four commands print a console summary: a key parameters, the names of the
+All four commands print a console summary: key parameters, the names of the
 folders where output is saved, and the Armadillo and Boost versions in use.
 
 | # | Command | Runtime | What it produces |
@@ -215,9 +215,7 @@ folders where output is saved, and the Armadillo and Boost versions in use.
 
 Runtimes are for the hardware described in [Section 11](#11-computational-resources-and-runtime).
 
-**Note:** every call of a program **overwrites** the contents of `simulation_results/` from
-previous runs. Copy or rename the folder if you want to keep the output of one test before
-running the next.
+**Note:** every call of a program overwrites the contents of `simulation_results/` from previous runs.
 
 ### What the output should look like
 
@@ -270,7 +268,7 @@ files are plain text.
 | `targets.json` | JSON | target signals |
 | `stats.json` | JSON | network firing-rate statistics |
 | `measures.json` | JSON | network representational measures |
-| `RNNoutput_test.dat`, `FFLoutput_test.dat` | text | test-phase readout neuron activity (RNN and FFL). Written in single simulations; in sweeps only with `--ROwrite ON` **[CONFIRM: which program writes which, and that they are written by default in single simulations]** |
+| `RNNoutput_test.dat`, `FFLoutput_test.dat` | text | test-phase readout neuron activity (RNN and FFL). Written in single simulations; in sweeps only with `--ROwrite ON` |
 | `weights_single_trial.json` | JSON | network connectivity (recurrent weights, readout weights, etc.) together with single-unit time constants, gains and thresholds, from a single trial. Written **only in single simulations** (`parameter_1/`), not in parameter sweeps |
 
 Each new run overwrites all content from previous simulations in this folder.

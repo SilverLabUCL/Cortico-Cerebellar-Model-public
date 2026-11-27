@@ -8,7 +8,7 @@ saveflag=0;xlogflag=0;ERRdistrbflag=0;pranglesflag=0;stabmarginflag=0;Rflag=0;in
 compactflag=0;markeroffflag=0;
 filenamestr='';
 Xangleidx=[2,1];
-outlthr=1;
+outlthr=Inf;
 FMcutoff=1.0;
 Nang=12;
 maxprang=60;
@@ -200,7 +200,7 @@ elseif(learnflag==113)
     savestr='g';
 elseif(learnflag==114)
     X=unique(parameters.delta_eta);
-    Xstr='eta';
+    Xstr='\delta_\eta';
     xlogflag=1;
     savestr='eta';
 elseif(learnflag==117)
@@ -220,7 +220,7 @@ elseif(learnflag==120)
     xlogflag=1;
 elseif(learnflag==123)
     X=parameters.fc_avrg;
-    Xstr='Fraction of active GCs';
+    Xstr='Frac. of active FFL units';
     savestr='fcoding';
 elseif(learnflag==124)
     X=parameters.sp_alpha;
@@ -241,7 +241,7 @@ elseif(learnflag==129)
 elseif(learnflag==131)
     X=unique(parameters.GCgain);
     Xstr='GC gain';
-    savestr='GC gain';
+    savestr='GCgain';
     xlogflag=1;
 elseif(learnflag==132)
     X=acosd(parameters.rho_Wfb13);

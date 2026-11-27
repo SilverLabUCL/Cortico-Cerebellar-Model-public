@@ -31,7 +31,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	para.tau_avrg=0.01;			// average and standard deviation of RNN units integration time constants
 	para.tau_std=0.01;
 
-	para.delta_eta=0.0025;		// initial learning rate for DELTA rule
+	para.delta_eta=20.0;		// initial learning rate for DELTA rule
 	para.delta_r2_reg=1e-6;		// norm regularisation for DELTA rule
 
 	para.INT_delta_abs=1e-3;	// integrator absolute error
@@ -95,10 +95,10 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 		general.add_options()
 			("help", "Produce help message")
 			("seed", po::value<int>(&para.seed)->default_value(para.seed), "random number seed")
-			("dt", po::value<double>(&para.DT)->default_value(para.DT), "integration time step")
+			("dt", po::value<double>(&para.DT)->default_value(para.DT), "read-out time step")
 			("dt_euler", po::value<double>(&para.DT_euler)->default_value(para.DT_euler), "integration time step of euler test-phase")
 			("Nreal", po::value<int>(&para.Nreal)->default_value(para.Nreal), "number of network realisations")
-			("noise", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.noisescaling), "noise (scaling with firing rate): 'constant', 'proportional' or 'none' ")
+			("noise", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.noisescaling), "noise mode: 'constant', 'proportional' or 'none' ")
 			("Floquet", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.floquet), "calculate Floquet multipiers: 'ON' or 'OFF' ")
 			("loop_Floquet_mode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.floquetmode), "Floquet mode: 'closed' or 'open' ")
 			("write_every", po::value<int>(&para.write_every)->default_value(para.write_every), "read-out sampling rate (every xth time-step)")
@@ -338,7 +338,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	para.GCthreshold_base=0;
 	para.GCgain=para.GCgain_base;
 
-	para.phi1=0.0;			// phase of 1st cosine/sine component  	//~ para.phi1=3*M_PI/4.0;
+	para.phi1=0.0;			// phase of 1st cosine/sine component
 	para.ampmod=0;			// modification of 1st & 2nd cosine components
 
 	para.alpha=1;			// regularisation term of P matrix (for RLS)
@@ -603,7 +603,6 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	std::cout << "Version: "<< para.version << std::endl;
 	std::cout << "ARMA version: "<< ver.as_string() << std::endl;
 	std::cout << "Using Boost version " << BOOST_VERSION / 100000 << "." << BOOST_VERSION / 100 % 1000 << "."<< BOOST_VERSION % 100<< std::endl;
-
 	std::cout <<"----------------------------------------------------------------" << std::endl;
 	std::cout << std::endl;
 

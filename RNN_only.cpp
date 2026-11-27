@@ -168,6 +168,10 @@ int main (int argc, char* argv[]) {
 			para.sigmaLS=SCANPARA(np);
 			std::cout << "sigmaLS = " << para.sigmaLS << std::endl;
 		}
+		else if(para.learnflag==123){
+			para.fc_avrg=SCANPARA(np);
+			std::cout << "f_coding dummy = " << para.fc_avrg << std::endl;
+		}
 		else if(para.learnflag==128){
 			para.rho_Wfb12=SCANPARA(np);
 			para.rho_Wfb={ 	{1, 				1, 	para.rho_Wfb12}, 				// 3x3
@@ -178,6 +182,10 @@ int main (int argc, char* argv[]) {
 		else if(para.learnflag==129){
 			para.sigAmp_intf=SCANPARA(np);
 			std::cout << "sigAmp_intf = " << para.sigAmp_intf << std::endl;
+		}
+		else if(para.learnflag==131){
+			para.GCgain_base=SCANPARA(np);
+			std::cout << "GCgain dummy = " << para.GCgain_base << std::endl;
 		}
 
 	para.dt=para.DT/para.lambda;

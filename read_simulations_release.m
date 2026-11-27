@@ -306,7 +306,7 @@ end
 
 %% eliminate unused parameters
 if(CORTEXONLY==1)
-    data.parameters.CORTEXONLY='reduced simulation';
+    data.parameters.CORTEXONLY='RNN simulation';
     flags.actfuncflag_GC=[];
     flags.fcodingflag=[];
     flags.gainflag=[];
@@ -317,9 +317,9 @@ if(CORTEXONLY==1)
     flags.STPcerebflag=[];
 
     data.parameters.FACsigmaLS_gc=[];
-    data.parameters.fc_avrg=[];
+    % data.parameters.fc_avrg=[];
     data.parameters.fc_sd=[];
-    data.parameters.GCgain=[];
+    % data.parameters.GCgain=[];
     data.parameters.GCmax=[];
     data.parameters.GCgainmax=[];    
     data.parameters.GCthreshold=[];
@@ -333,9 +333,8 @@ if(CORTEXONLY==1)
     data.parameters.tauGCcutoff=[];
     data.parameters.tol_GCgain=[];    
     data.parameters.Wgoc=[];
-    data.parameters.Wgoc_SD=[];
 else
-    data.parameters.CORTEXONLY='full simulation';
+    data.parameters.CORTEXONLY='RNN+FFL simulation';
 end
 data.parameters.flags=flags;
 
@@ -441,7 +440,7 @@ if(flags.interferenceflag==0)
     % data.parameters.rho_Wfb=[];
     % data.parameters.rho_Wfb12=[];
     data.parameters.rho_Wfb13=[];
-    data.parameters.sigAmp_intf=[];
+    % data.parameters.sigAmp_intf=[];
 elseif(flags.interferenceflag==1)
     data.parameters.interference='ON';
 elseif(flags.interferenceflag==2)
@@ -479,15 +478,10 @@ end
 if(flags.gocmodeflag==0)
     data.parameters.GoC_mode='GoC OFF';
     data.parameters.Wgoc=[];
-    data.parameters.Wgoc_SD=[];
 elseif(flags.gocmodeflag==1)
     data.parameters.GoC_mode='GoC ON';
-    data.parameters.Wgoc_SD=[];
-elseif(flags.gocmodeflag==2)
-    data.parameters.GoC_mode='GoC ON with heterogeneous weights';
 elseif(flags.gocmodeflag==3)
     data.parameters.GoC_mode='GoC ON based on MF SD';
-    data.parameters.Wgoc_SD=[];
 end
 %% identify RNN tau distribution mode
 if(flags.taudistrbflag==0)
@@ -506,14 +500,6 @@ elseif(flags.taugcmodeflag==1)
     data.parameters.tauGC_std=[];
 elseif(flags.taugcmodeflag==2)
     data.parameters.tauGC_mode='distributed GC tau';
-end
-%% identify dynamical FM cleaning removal mode
-if(isfield(flags,'FMdyncleanflag'))
-    if(flags.FMdyncleanflag==0)
-        data.parameters.FM_cleaning='standard';
-    elseif(flags.FMdyncleanflag==1)
-        data.parameters.FM_cleaning='dynamic';
-    end
 end
 %% identify Floquet multiplier mode
 if(flags.floquetflag==1)
@@ -537,8 +523,6 @@ elseif(flags.learnflag==99)
     data.parameters.simtype='learning repeated over Nreal realisations';
 elseif(flags.learnflag==100)
     data.parameters.simtype='scan over sigmaN';
-elseif(flags.learnflag==101)
-    data.parameters.simtype='scan over GC threshold';
 elseif(flags.learnflag==102)
     data.parameters.simtype='scan over Nctx';
 elseif(flags.learnflag==103)
@@ -555,12 +539,10 @@ elseif(flags.learnflag==109)
     data.parameters.simtype='scan over lambda';
 elseif(flags.learnflag==110)
     data.parameters.simtype='scan over Tlearn';
-elseif(flags.learnflag==112)
-    data.parameters.simtype='scan over p_{recip}';
 elseif(flags.learnflag==113)
     data.parameters.simtype='scan over g';
 elseif(flags.learnflag==114)
-    data.parameters.simtype='scan over eta';
+    data.parameters.simtype='scan over delta eta';
 elseif(flags.learnflag==118)
     data.parameters.simtype='scan over Phi';
 elseif(flags.learnflag==119)

@@ -4,6 +4,8 @@ argidx = 1;
 outputflag=0;
 activityflag=0;
 modeflag=0;
+Tlim=[-Inf Inf];
+Rlim=[-Inf Inf];
 NPCA=4;
 % varargin=varargin{1};
 while argidx<=length(varargin)
@@ -13,6 +15,12 @@ while argidx<=length(varargin)
     elseif strcmpi( varargin{argidx}, 'show output' )
         outputflag = 1;
         argidx=argidx+1;
+    elseif strcmpi( varargin{argidx}, 'Tlim' )
+        Tlim = varargin{argidx+1};
+        argidx=argidx+2;
+    elseif strcmpi( varargin{argidx}, 'Rlim' )
+        Rlim = varargin{argidx+1};
+        argidx=argidx+2;
     elseif strcmpi( varargin{argidx}, 'show modes' ) || strcmpi( varargin{argidx}, 'modes' )
         modeflag = 1;
         NPC=varargin{argidx+1};
@@ -47,15 +55,9 @@ learnflag=data.parameters.flags.learnflag;
 if(learnflag==1)
     OUT_test=data.RNNoutput_test;
     target_test=data.target_test;
-    RMSE=data.RMSE_test_ctx;
-    tltstr=['RNN only', data.parameters.learningrule];
 elseif(learnflag==2)
     OUT_test=data.FFLoutput_test;
     target_test=data.target_test;
-    RMSE=data.RMSE_test_cereb;
-    tltstr=['RNN+FFL', data.parameters.learningrule];
-else
-    tltstr='no learning';
 end
 
 % PCAs
@@ -87,11 +89,10 @@ if(outputflag && learnflag>0)
     set(f1,'papertype','A4','Units', 'centimeters', 'position', [10,40,sx,sy]);
 
     hold on;
-    plot(time_test,target_test{1},'k','LineWidth',LW);
-    plot(time_test,OUT_test{1},'--','color',outcolor,'LineWidth',LW);
-    Set_CCxC_plot_FigureProperties(gcf,gca,'Time (s)','output rate',FS,'axis','normal','ylim',[-inf inf]);
-    TE=round(1000*RMSE(1))/1000;
-    title([tltstr ', test error =', num2str(TE)]);
+    plot(time_test,OUT_test{1},'-','color',outcolor,'LineWidth',LW);
+    plot(time_test,target_test{1},'k--','LineWidth',LW);
+    Set_CCxC_plot_FigureProperties(gcf,gca,'Time (s)','Rate (a.u.)',FS,'axis','normal','ylim',Rlim,'xlim',Tlim);
+    yticks(-3:1:3);
 end
 
 %% plot figure with principal component and Fourier modes

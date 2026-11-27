@@ -18,10 +18,11 @@ arma::vec set_scan_variables(int &Npara, int learnflag, netpara &para) {
 	arma::vec SIGMALS  = {0.00001, 0.0001, 0.001, 0.01, 0.1};
 	arma::vec TSIM = {2, 4, 8, 10, 12, 15, 20, 25, 30, 40};
 	arma::vec G = arma::linspace<arma::vec>(0.05,0.95,19);
-	arma::vec ETA = arma::logspace<arma::vec>(-4, -2, 10);
+	arma::vec ETA = arma::logspace<arma::vec>(-1, 2, 10);
 	arma::vec FCODING =arma::linspace<arma::vec>(0.01, 0.98, 20);
 	arma::vec SPALPHA =arma::logspace<arma::vec>(0, 2, 10);
-	arma::vec RHOWFB = arma::join_cols( arma::tanh(arma::linspace(0,4,20)), 1.0*arma::ones(1));
+	//~ arma::vec RHOWFB = arma::join_cols( arma::tanh(arma::linspace(0,4,20)), 1.0*arma::ones(1));
+	arma::vec RHOWFB = arma::cos(arma::linspace(0,90,20)*M_PI/180.0);
 	arma::vec SIGAMPINTF =arma::logspace<arma::vec>(-2, 2 ,20);
 
 	para.algswitch=1;

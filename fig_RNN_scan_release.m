@@ -7,7 +7,7 @@ normflag=0;saveflag=0;xlogflag=0;ERRdistrbflag=0;pranglesflag=0;stabmarginflag=0
 indvsineprodflag=0;fullsineprodflag=0;compactflag=0;markeroffflag=0;
 filenamestr='';
 Xangleidx=[2,1];
-outlthr=1;
+outlthr=Inf;
 FMcutoff=1.0;
 Nang=12;
 maxprang=60;
@@ -181,6 +181,10 @@ elseif(learnflag==120)
     X=parameters.sigmaLS;
     Xstr='\sigma_{LS}';
     xlogflag=1;
+elseif(learnflag==123)
+    X=parameters.fc_avrg;
+    Xstr='Frac. of active FFL units (dummy)';
+    savestr='fcoding_dummy';
 elseif(learnflag==128)
     X=acosd(parameters.rho_Wfb12);
     Xstr='angle Wfb12';
@@ -189,6 +193,11 @@ elseif(learnflag==129)
     X=unique(parameters.sigAmp_intf);
     Xstr='Intf. signal Amp';
     savestr='sigAmpintf';
+    xlogflag=1;
+elseif(learnflag==131)
+    X=unique(parameters.GCgain);
+    Xstr='GC gain dummy';
+    savestr='GCgain_dummy';
     xlogflag=1;
 end
 
