@@ -288,7 +288,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
     else if (para.activation_function == "linear") 	para.actfuncflag=1;
 	else {std::cerr <<"Bad activation_function string. \n";exit(EXIT_FAILURE);}
 
-	if (para.tau_mode== "OFF") 						para.taudistrbflag=0;
+	if (para.tau_mode== "OFF") 					para.taudistrbflag=0;
     else if (para.tau_mode == "ON") 				para.taudistrbflag=1;
 	else {std::cerr <<"Bad tau_mode string. \n";exit(EXIT_FAILURE);}
 
@@ -396,7 +396,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	std::cout << "Ncx = " << para.Ncx << "\t g = " << para.g << "\t pcon = " << para.pcon <<std::endl;
 	std::cout <<"----------------------------------------------------------------" << std::endl;
 
-	std::cout << "noise scaling: " << para.noisescaling << " with sig_N = " << para.sigmaN <<std::endl;
+	std::cout << "noise: " << para.noisescaling << " with sig_N = " << para.sigmaN <<std::endl;
 	std::cout << std::endl;
 
 	if(para.taudistrbflag==0){

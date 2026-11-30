@@ -6,7 +6,7 @@ Wnormflag=0; condflag=0;
 ERRoutlierflag=1; normflag=0;
 saveflag=0;xlogflag=0;pranglesflag=0;stabmarginflag=0;indvsineprodflag=0;fullsineprodflag=0;sparsestatsflag=0;
 filenamestr='';
-outlthr=Inf;
+outlthr=1;
 FMcutoff=1.0;
 maxprang=60;
 alldata=[];

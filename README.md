@@ -95,8 +95,7 @@ exists after cloning.
 
 ## 3. Requirements
 
-You can either install the dependencies yourself (this section) or use the provided
-[Docker image](#13-docker), which contains everything except MATLAB.
+You can either install the dependencies yourself (this section) or use the provided [Docker image](#13-docker), which contains everything except MATLAB.
 
 ### Tested environment
 

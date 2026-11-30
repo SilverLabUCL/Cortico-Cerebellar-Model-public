@@ -7,7 +7,7 @@ normflag=0;saveflag=0;xlogflag=0;ERRdistrbflag=0;pranglesflag=0;stabmarginflag=0
 indvsineprodflag=0;fullsineprodflag=0;compactflag=0;markeroffflag=0;
 filenamestr='';
 Xangleidx=[2,1];
-outlthr=Inf;
+outlthr=1;
 FMcutoff=1.0;
 Nang=12;
 maxprang=60;

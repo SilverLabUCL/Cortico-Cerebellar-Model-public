@@ -7,7 +7,7 @@ ERRoutlierflag=1; sNflag=0; normflag=0;
 maxsineprodflag=0;saveflag=0;xlogflag=0;pranglesflag=0;stabmarginflag=0;indvsineprodflag=0;fullsineprodflag=0;
 compactflag=0;labelsflag=0;
 filenamestr='';
-outlthr=Inf;
+outlthr=1;
 FMcutoff=1.0;
 maxprang=60;
 alldata=[];
@@ -280,15 +280,15 @@ if(saveflag==1)
 end
 
 %% average ctx data
-if(averageCXflag)
-    for i=1:NS
-        if(alldata{i}.parameters.flags.cortexonlyflag==1)
-            NET{i}=average_ERROR(parameters,Npara,NET{i},alldata{i}.RMSE_test_ctx,...
-                alldata{i}.Angles_ctx,alldata{i}.DIM_FT_ctx,alldata{i}.COND_ctx,alldata{i}.COND_total_ctx,...
-                alldata{i}.Wnorm_ctx,alldata{i}.Max_Floquet_multiplier_ctx,alldata{i}.Subspaceangles_cos_ctx);
-        end
-    end
-end
+% if(averageCXflag)
+%     for i=1:NS
+%         if(alldata{i}.parameters.flags.cortexonlyflag==1)
+%             NET{i}=average_ERROR(parameters,Npara,NET{i},alldata{i}.RMSE_test_ctx,...
+%                 alldata{i}.Angles_ctx,alldata{i}.DIM_FT_ctx,alldata{i}.COND_ctx,alldata{i}.COND_total_ctx,...
+%                 alldata{i}.Wnorm_ctx,alldata{i}.Max_Floquet_multiplier_ctx,alldata{i}.Subspaceangles_cos_ctx);
+%         end
+%     end
+% end
 
 %% create labels for angles
 labels_str=strings((2*Ncomp+10),(2*Ncomp+10));

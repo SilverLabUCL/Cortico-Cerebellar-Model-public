@@ -610,7 +610,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	std::cout << "g = " << para.g << "\t pcon = " << para.pcon <<std::endl;
 	std::cout <<"----------------------------------------------------------------" << std::endl;
 
-	std::cout << "noise scaling: " << para.noisescaling << " with sig_N = " << para.sigmaN << " and sig_N_gc = " << para.sigmaNgc <<std::endl;
+	std::cout << "noise: " << para.noisescaling << " with sig_N = " << para.sigmaN << " and sig_N_gc = " << para.sigmaNgc <<std::endl;
 	std::cout << std::endl;
 
 	if(para.taudistrbflag==0){

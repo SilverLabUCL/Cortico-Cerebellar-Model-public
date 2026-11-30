@@ -38,12 +38,13 @@ Fig 5 second row
 Fig 5 third row
 ./RNN+FFL.out --learnmode scan_gain --interference_signal GCs --Ncomp 1 --Ncomp_intf 3 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --activation_function_GC linear --activation_function linear --rho_Wfb12 0.5 --rho_Wfb13 0.7 --g 0.75 --GoC_mode OFF
 
-Fig 5 cortical control
-./RNN_only.out --learnmode scan_rho_Wfb12 --Ncomp 1 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --activation_function linear --g 0.75
+Fig 5 cortical controls (scans over dummy variables)
+./RNN_only.out --learnmode scan_rho_Wfb12 --Ncomp 1 --lambda 10 --Nreal 50 --seed -1 --Floquet OFF --activation_function linear --g 0.75
+
+./RNN_only.out --learnmode scan_gain_dummy --Ncomp 1 --lambda 10 --Nreal 50 --seed -1 --Floquet OFF --activation_function linear --g 0.75
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig. 6
-./RNN_only.out --learnmode scan_sigAmp_intf --Ncomp 1 --lambda 10 --Nreal 50 --seed -1 --Floquet OFF --activation_function linear --g 0.75
 ./RNN+FFL.out --learnmode scan_sigAmp_intf --interference_signal GCs --Ncomp 1 --Ncomp_intf 2 --lambda 10 --Nreal 50 --seed -1 --Floquet OFF --activation_function linear --activation_function_GC linear --rho_Wfb12 0.50 --GoC_mode OFF --g 0.75
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
@@ -59,7 +60,7 @@ Fig 7d-f
 ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.5 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
 ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.75 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
 
-Fig. 7g-i
+Fig. 7g-i  (RNN scan over dummy variable)
 ./RNN_only.out --learnmode scan_fcoding_dummy --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --Floquet OFF
 ./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON 
 
@@ -82,7 +83,7 @@ hetRNN+FFL
 hetRNN+tauFFL
 ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --tau_mode ON --taugc_mode ON --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
 g) hetRNN+hettauFFL
-./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --tau_mode ON --taugc_mode HETERO --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant 
+./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --tau_mode ON --taugc_mode HETERO --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 SUPPLEMENTARY FIGURES
@@ -93,7 +94,6 @@ Fig S1
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
 Fig S2 (matlab script)
-no simulations were carried out for this
 fig_Wout_2S_1N_release('Nangle',[15 35 90],'plot 1D','vn',1.1);
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
