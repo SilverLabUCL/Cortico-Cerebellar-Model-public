@@ -149,106 +149,86 @@ learnflag=parameters.flags.learnflag;
 if(learnflag==100)
     X=unique(parameters.sigmaN);
     Xstr='\sigma_N';
-    savestr='sigN';
     sNflag=1;
     % replace sigmaN=0 with finite value in order to plot on log-scale
     X(1)=X(2)/10;
 elseif(learnflag==101)
     X=unique(parameters.GCthreshold);
     Xstr='\theta_{GC}';
-    savestr='theta';
 elseif(learnflag==102)
     X=unique(parameters.Ncx);
     Xstr='N_{ctx}';
-    savestr='Nctx';
 elseif(learnflag==103)
     X=unique(parameters.Ngc);
     Xstr='N_{gc}';
-    savestr='Ngc';
 elseif(learnflag==105)
     X=unique(parameters.sigmaNgc);
     Xstr='\sigma_{Ngc}';
-    savestr='sigNgc';
     sNflag=1;
     % replace sigmaN=0 with finite value in order to plot on log-scale
     X(1)=X(2)/10;
 elseif(learnflag==106)
     X=unique(parameters.Wgoc);
     Xstr='W_{goc}';
-    savestr='Wgoc';
 elseif(learnflag==107)
     X=unique(parameters.Ncomp);
     Xstr='Ncomp';
-    savestr='Ncomp';
 elseif(learnflag==108)
     X=unique(parameters.sigAmp);
     Xstr='Signal Amp';
-    savestr='sigAmp';
     xlogflag=1;
 elseif(learnflag==109)
     X=unique(parameters.lambda);
     Xstr='Fundamental freq. (Hz)';
-    savestr='lambda';
     xlogflag=1;
 elseif(learnflag==110)
     X=unique(parameters.Tlearn)*unique(parameters.lambda);
     Xstr='T_{learn} (cycles)';
-    savestr='Tlearn';
 elseif(learnflag==113)
     X=unique(parameters.g);
     Xstr='g';
-    savestr='g';
 elseif(learnflag==114)
     X=unique(parameters.delta_eta);
     Xstr='\delta_\eta';
     xlogflag=1;
-    savestr='eta';
 elseif(learnflag==117)
     X=parameters.Ngc;
     Xstr='N_{gc}';
 elseif(learnflag==118)
     X=parameters.Phi1;
     Xstr='\phi';
-    savestr='Phi';
 elseif(learnflag==119)
     X=parameters.Ampmod;
     Xstr='Ampmod';
 elseif(learnflag==120)
     X=parameters.sigmaLS;
     Xstr='\sigma_{LS}';
-    savestr='sigLS';
     xlogflag=1;
 elseif(learnflag==123)
     X=parameters.fc_avrg;
     Xstr='Frac. of active FFL units';
-    savestr='fcoding';
 elseif(learnflag==124)
     X=parameters.sp_alpha;
     Xstr='\alpha_{sp}';
-    savestr='alphasp';
     xlogflag=1;
 elseif(learnflag==128)
     X=acosd(parameters.rho_Wfb12);
     Xstr='angle Wfb12';
     Xangleflag=1;
     Xangleidx=[1 3];
-    savestr='rho12';
 elseif(learnflag==129)
     X=unique(parameters.sigAmp_intf);
     Xstr='Intf. signal Amp';
-    savestr='sigAmpintf';
     xlogflag=1;
 elseif(learnflag==131)
     X=unique(parameters.GCgain);
     Xstr='GC gain';
-    savestr='GCgain';
     xlogflag=1;
 elseif(learnflag==132)
     X=acosd(parameters.rho_Wfb13);
     Xstr='angle Wfb13';
     Xangleflag=1;
     Xangleidx=[1 4];
-    savestr='rho13';
 end
 
 signalflag=parameters.flags.signalflag;
@@ -273,17 +253,6 @@ interferenceflag=parameters.flags.interferenceflag;
 if(length(data.simcount)<Nreal*Npara)
     Npara=size(data.time_test,1)-1;
     X=X(1:Npara);
-end
-
-%% filename
-if(saveflag==1)
-    if(interferenceflag>0)
-        intfname=['_Nintf' num2str(data.parameters.Ncomp_intf) ];
-    else
-        intfname='';
-    end
-    RNNstr=['_' parameters.activation_function];
-    filename=[savestr RNNstr '_Ncomp' num2str(Ncomp) intfname '_' data.parameters.learningrule '_' filenamestr];
 end
 
 %% extract learning performance, measures, stats etc.
@@ -798,7 +767,7 @@ if(Nflags>0)
     end
 
     if(saveflag==1)
-        filenamefull=['temp_figures/scan_' filename];
+        filenamefull=['matlab_figures/' filenamestr];
         saveas(f1,filenamefull,'svg');
     end
 
@@ -949,7 +918,7 @@ if(ERRdistrbflag)
 
     nexttile;
     hold on;
-    plot(Xdistrb,FFL.RMSE_distrb,'o','Markerfacecolor',cerebcolour,'MarkerEdgeColor','None','color',cerebcolour,'Markersize',MS);
+    scatter(Xdistrb,FFL.RMSE_distrb,MS,cerebcolour,'filled','MarkerEdgeColor','None');
     plot(X,FFL.RMSE_test,'-','color',cerebcolour*0.7);
     if(medianflag)
         plot(X,FFL.RMSE_median_test,':','color',cerebcolour);
@@ -963,7 +932,7 @@ if(ERRdistrbflag)
     if(floquetflag)
         nexttile;
         hold on;
-        plot(Xdistrb,FFL.FLOQUET_distrb,'o','Markerfacecolor',cerebcolour,'MarkerEdgeColor','None','color',cerebcolour,'Markersize',MS);
+        scatter(Xdistrb,FFL.FLOQUET_distrb,MS,cerebcolour,'filled','MarkerEdgeColor','None');
         plot(X,FFL.FLOQUET_avrg,'-','color',cerebcolour*0.7);
         if(medianflag)
             plot(X,FFL.FLOQUET_median,':','color',cerebcolour);
@@ -978,7 +947,7 @@ if(ERRdistrbflag)
     end
 
     if(saveflag==1)
-        filenamefull=['temp_figures/ERRdistrb_' filename];
+        filenamefull=['matlab_figures/ERRdistrb_' filenamestr];
         saveas(ferrdistrb,filenamefull,'svg');
     end
 
@@ -1041,11 +1010,11 @@ OUT.PRINCIPAL_ANGLES_std=zeros(Npara,size(PRINCIPAL_ANGLES{1},2));
 OUT.R_avrg=zeros(Npara,size(R{1},1),size(R{1},2));
 OUT.R_std=zeros(Npara,size(R{1},1),size(R{1},2));
 
-maxsize_angles=max(cell2mat(cellfun(@size,ANGLES,'UniformOutput',false)));
+% maxsize_angles=max(cell2mat(cellfun(@size,ANGLES,'UniformOutput',false)));
 for i=1:size(ANGLES,1)
     % pad with NaNs
-    [m, n, k]=size(ANGLES{i});
-    ANGLES{i}=[ANGLES{i} NaN(m,maxsize_angles(2)-n,k); NaN(maxsize_angles(1)-m,maxsize_angles(2),k)];
+    % [m, n, k]=size(ANGLES{i});
+    % ANGLES{i}=[ANGLES{i} NaN(m,maxsize_angles(2)-n,k); NaN(maxsize_angles(1)-m,maxsize_angles(2),k)];
     for j=1:size(ANGLES{i},1)
         for k=1:size(ANGLES{i},2)
             ANGLES{i}(j,k,:)=ANGLES{i}(k,j,:);

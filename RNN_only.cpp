@@ -185,6 +185,7 @@ int main (int argc, char* argv[]) {
 		}
 		else if(para.learnflag==131){
 			para.GCgain_base=SCANPARA(np);
+			para.GCgain=SCANPARA(np);
 			std::cout << "GCgain dummy = " << para.GCgain_base << std::endl;
 		}
 

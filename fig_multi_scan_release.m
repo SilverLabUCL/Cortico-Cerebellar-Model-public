@@ -2,10 +2,10 @@ function [NET, X]=fig_multi_scan_release(varargin)
 
 trainflag=0; logYflag=0;gainflag=0; medianflag=0; RMSEflag=0;
 floquetflag=0; floquetfracflag=0; dimflag=0;
-Wnormflag=0; condflag=0; colourflag=0; averageCXflag=0;
-ERRoutlierflag=1; sNflag=0; normflag=0;
-maxsineprodflag=0;saveflag=0;xlogflag=0;pranglesflag=0;stabmarginflag=0;indvsineprodflag=0;fullsineprodflag=0;
-compactflag=0;labelsflag=0;
+Wnormflag=0; condflag=0; colourflag=0;
+ERRoutlierflag=1; sNflag=0; anglesflag=0; normflag=0;
+maxsineprodflag=0;saveflag=0;xlogflag=0;pranglesflag=0;stabmarginflag=0;Rflag=0;indvsineprodflag=0;fullsineprodflag=0;
+compactflag=0;Xangleflag=0;
 filenamestr='';
 outlthr=1;
 FMcutoff=1.0;
@@ -44,6 +44,12 @@ while argidx<=length(varargin)
     elseif strcmpi( varargin{argidx}, 'show condition number' ) || strcmpi( varargin{argidx}, 'show cond' ) ||...
             strcmpi( varargin{argidx}, 'cond' ) || strcmpi( varargin{argidx}, 'CN' )
         condflag = 1;
+        argidx=argidx+1;
+    elseif strcmpi( varargin{argidx}, 'show angles' ) || strcmpi( varargin{argidx}, 'angles' )
+        anglesflag = 1;
+        argidx=argidx+1;
+    elseif strcmpi( varargin{argidx}, 'show R' ) || strcmpi( varargin{argidx}, 'R' )
+        Rflag = 1;
         argidx=argidx+1;
     elseif strcmpi( varargin{argidx}, 'show norms' ) || strcmpi( varargin{argidx}, 'norms' )
         normflag = 1;
@@ -97,17 +103,10 @@ while argidx<=length(varargin)
     elseif strcmpi( varargin{argidx}, 'compact' )
         compactflag = 1;
         argidx=argidx+1;
-    elseif strcmpi( varargin{argidx}, 'show labels' ) || strcmpi( varargin{argidx}, 'labels' )
-        labelsflag = 1;
-        argidx=argidx+1;
     elseif strcmpi( varargin{argidx}, 'clean outliers' ) || strcmpi( varargin{argidx}, 'clean ERR outliers' )
         ERRoutlierflag = 1;
         outlthr=varargin{argidx+1};
         argidx=argidx+2;
-    elseif strcmpi( varargin{argidx}, 'average cortex' ) || strcmpi( varargin{argidx}, 'avrg cortex' ) ||...
-            strcmpi( varargin{argidx}, 'average ctx' ) || strcmpi( varargin{argidx}, 'avrg ctx' )
-        averageCXflag = 1;
-        argidx=argidx+1;
     elseif strcmpi( varargin{argidx}, 'colour' )
         colour=varargin{argidx+1};
         if(~isnumeric(colour))
@@ -150,55 +149,44 @@ learnflag=parameters.flags.learnflag;
 if(learnflag==100)
     X=unique(parameters.sigmaN);
     Xstr='\sigma_N';
-    savestr='sigN';
     sNflag=1;
     % replace sigmaN=0 with finite value in order to plot on log-scale
     X(1)=X(2)/10;
 elseif(learnflag==101)
     X=unique(parameters.GCthreshold);
     Xstr='\theta_{GC}';
-    savestr='theta';
 elseif(learnflag==102)
     X=unique(parameters.Ncx);
     Xstr='N_{ctx}';
-    savestr='Nctx';
 elseif(learnflag==103)
     X=unique(parameters.Ngc);
     Xstr='N_{gc}';
-    savestr='Ngc';
 elseif(learnflag==105)
     X=unique(parameters.sigmaNgc);
     Xstr='\sigma_{Ngc}';
-    savestr='sigNgc';
     sNflag=1;
     % replace sigmaN=0 with finite value in order to plot on log-scale
     X(1)=X(2)/10;
 elseif(learnflag==106)
     X=unique(parameters.Wgoc);
     Xstr='W_{goc}';
-    savestr='Wgoc';
 elseif(learnflag==107)
     X=unique(parameters.Ncomp);
     Xstr='Ncomp';
-    savestr='Ncomp';
 elseif(learnflag==108)
     X=unique(parameters.sigAmp);
     Xstr='Signal Amp';
-    savestr='sigAmp';
     xlogflag=1;
 elseif(learnflag==109)
     X=unique(parameters.lambda);
     Xstr='Fundamental freq. (Hz)';
-    savestr='lambda';
     xlogflag=1;
 elseif(learnflag==110)
     X=unique(parameters.Tlearn)*unique(parameters.lambda);
     Xstr='T_{learn} (cycles)';
-    savestr='Tlearn';
 elseif(learnflag==113)
     X=unique(parameters.g);
     Xstr='g';
-    savestr='g';
 elseif(learnflag==114)
     X=unique(parameters.delta_eta);
     Xstr='\delta_\eta';
@@ -209,110 +197,82 @@ elseif(learnflag==117)
 elseif(learnflag==118)
     X=parameters.Phi1;
     Xstr='\phi';
-    savestr='Phi';
 elseif(learnflag==119)
     X=parameters.Ampmod;
     Xstr='Ampmod';
 elseif(learnflag==120)
     X=parameters.sigmaLS;
     Xstr='\sigma_{LS}';
-    savestr='sigLS';
     xlogflag=1;
 elseif(learnflag==123)
     X=parameters.fc_avrg;
     Xstr='Frac. of active FFL units';
-    savestr='fcoding';
 elseif(learnflag==124)
     X=parameters.sp_alpha;
     Xstr='\alpha_{sp}';
-    savestr='alphasp';
     xlogflag=1;
 elseif(learnflag==128)
     X=acosd(parameters.rho_Wfb12);
     Xstr='angle Wfb12';
-    % Xangleflag=1;
-    % Xangleidx=[1 3];
-    savestr='rho12';
+    Xangleflag=1;
+    Xanglestr='cereb';
+    Xangleidx=[1 3];
 elseif(learnflag==129)
     X=unique(parameters.sigAmp_intf);
     Xstr='Intf. signal Amp';
-    savestr='sigAmpintf';
     xlogflag=1;
 elseif(learnflag==131)
     X=unique(parameters.GCgain);
     Xstr='GC gain';
-    savestr='GCgain';
     xlogflag=1;
 elseif(learnflag==132)
     X=acosd(parameters.rho_Wfb13);
     Xstr='angle Wfb13';
-    savestr='rho13';
 end
 
 [Npara, minidx]=min(Npara);
 Nreal=parameters.Nreal;
 Ncomp=max(parameters.Ncomp);
 
+% if(parameters.flags.floquetflag==0)
+%     stabmarginflag=0;
+%     floquetflag=0; 
+%     floquetfracflag=0; 
+% end
+
 parameters.ERRoutlierflag=ERRoutlierflag;
 parameters.FMcutoff=FMcutoff;
-interferenceflag=parameters.flags.interferenceflag;
-
-if(parameters.flags.floquetflag==0)
-    stabmarginflag=0;
-    floquetflag=0;
-    floquetfracflag=0;
-end
 
 if(length(alldata{minidx}.simcount)<Nreal*Npara)
     Npara=size(alldata{minidx}.time_test,1)-1;
     X=X(1:Npara);
 end
 
-%% filename
-if(saveflag==1)
-    if(interferenceflag>0)
-        intfname=['_Nintf' num2str(parameters.Ncomp_intf) ];
-    else
-        intfname='';
+%% uses angles as x-axis
+if(Xangleflag==1)
+    if(Xangleidx(2)>Xangleidx(1))
+        Xangleidx=flip(Xangleidx);
     end
-    RNNstr=['_' parameters.activation_function];
-    filename=[savestr RNNstr '_Ncomp' num2str(Ncomp) intfname '_' parameters.learningrule '_' filenamestr];
-end
 
-%% average ctx data
-% if(averageCXflag)
-%     for i=1:NS
-%         if(alldata{i}.parameters.flags.cortexonlyflag==1)
-%             NET{i}=average_ERROR(parameters,Npara,NET{i},alldata{i}.RMSE_test_ctx,...
-%                 alldata{i}.Angles_ctx,alldata{i}.DIM_FT_ctx,alldata{i}.COND_ctx,alldata{i}.COND_total_ctx,...
-%                 alldata{i}.Wnorm_ctx,alldata{i}.Max_Floquet_multiplier_ctx,alldata{i}.Subspaceangles_cos_ctx);
-%         end
-%     end
-% end
-
-%% create labels for angles
-labels_str=strings((2*Ncomp+10),(2*Ncomp+10));
-for i=1:(2*Ncomp+10)
-    for j=1:(i-1)
-        if(i==1)
-            str1='0';
-        else
-            if (mod(i,2)==0); istr='c'; else; istr='s'; end
-            str1=[istr '^' num2str(ceil((i-1)/2))];
+    if(strcmpi(Xanglestr,'ctx'))
+        for i=1:NS
+            if(alldata{i}.parameters.flags.cortexonlyflag==1)
+                X=NET{i}.ANGLES_avrg(:,Xangleidx(1)+1,Xangleidx(2)+1);
+                break;
+            end
         end
-        if(j==1)
-            str2='0';
-        else
-            if (mod(j,2)==0); jstr='c'; else; jstr='s'; end
-            str2=[jstr '^' num2str(ceil((j-1)/2))];
+    elseif(strcmpi(Xanglestr,'cereb'))
+        for i=1:NS
+            if(alldata{i}.parameters.flags.cortexonlyflag==0)
+                X=NET{i}.ANGLES_avrg(:,Xangleidx(1)+1,Xangleidx(2)+1);
+                break;
+            end
         end
-        labels_str(i,j)=[str1, ' ', str2];
-        labels_str(j,i)=labels_str(i,j);
     end
-end
-for i=1:NS
-    NET{i}.labels_str=labels_str;
-    NET{i}.labels_str=labels_str;
+    Xstr='rhoWB ';
+
+    xlogflag=0;
+    sNflag=0;
 end
 
 %% find idx of maximum sine product
@@ -383,7 +343,7 @@ if(compactflag==1)
 end
 
 Nflags=trainflag+dimflag+gainflag+RMSEflag+condflag+indvsineprodflag+fullsineprodflag...
-    +normflag+Wnormflag+floquetflag+floquetfracflag+pranglesflag+compactflag;
+    +anglesflag+normflag+Wnormflag+floquetflag+floquetfracflag+pranglesflag+Rflag+compactflag;
 
 sx=8;
 sy=10;
@@ -413,7 +373,6 @@ plotpara.cerebcolour=cerebcolour;
 plotpara.learnflag=learnflag;
 plotpara.stabmarginflag=stabmarginflag;
 plotpara.xintersect=xintersect;
-plotpara.labelsflag=labelsflag;
 plotpara.xlinecol=clr;
 plotpara.xlinestyle=xlinestyle;
 
@@ -476,6 +435,21 @@ if(Nflags>0)
         set(gca, 'yScale', 'log');
         % ylim([]);
         Set_CCxC_scan_FigureProperties(gca,X,plotpara);
+    end
+
+    if(anglesflag)
+        nexttile;
+        for i=1:NS
+            plot_angles(X,NET{i},plotpara,clr{i},'Task-relevant',Nang,'mode','signal');
+        end
+    end
+
+    if(Rflag)
+        for i=1:NS
+            if(alldata{i}.parameters.flags.cortexonlyflag==0)
+                plot_R(X,NET{i},plotpara,clr{i});
+            end
+        end
     end
 
     if(normflag)
@@ -606,7 +580,7 @@ if(Nflags>0)
                 Y_stable=Y(stableidx{i});
                 plot(X_stable{i},Y_stable,'-','color',clr{i});
             end
-        end 
+        end
 
         ylim([1e-4 1]);
         ylabel('Sine product','FontSize',FS);
@@ -660,7 +634,7 @@ if(Nflags>0)
     end
 
     if(saveflag==1)
-        filenamefull=['temp_figures/scan_' filename];
+        filenamefull=['matlab_figures/' filenamestr];
         saveas(f1,filenamefull,'svg');
     end
 
@@ -905,78 +879,6 @@ end
 
 end
 
-function OUT=average_ERROR(parameters,Npara,IN,RMSE,ANGLES,DIM_FT,COND,COND_TOTAL,WNORM,FLOQUET,PRINCIPAL_ANGLES)
-
-Nreal=parameters.Nreal;     % number of repititions / network realisations
-ERRoutlierflag=parameters.ERRoutlierflag;
-
-OUT=IN;
-
-%% correct Error outliers and NaN values
-if(ERRoutlierflag)
-    thr=1;
-    for i=1:Npara
-        RMSE{i}(RMSE{i}>thr)=1;
-        RMSE{i}(isnan(RMSE{i}))=1;
-    end
-end
-
-%% RMSE
-tmp_RMSE=vertcat(RMSE{:});
-OUT.RMSE_test=mean(tmp_RMSE,'all','omitnan')*ones(Npara,1);
-OUT.RMSE_median_test=median(tmp_RMSE,'all','omitnan')*ones(Npara,1);
-OUT.RMSE_SD_test=std(tmp_RMSE,0,'all','omitnan')/sqrt(Npara*Nreal) *ones(Npara,1);
-
-%% readout weight norms
-tmp=vertcat(WNORM{:});
-OUT.WNORM_avrg=repmat(mean(tmp,'omitnan'),Npara,1);
-OUT.WNORM_std=repmat(std(tmp,'omitnan')/sqrt(Npara*Nreal),Npara,1);
-
-%% DIMs
-% tmp=vertcat(DIM{:});
-% OUT.DIM_avrg=mean(tmp,'all','omitnan')*ones(Npara,1);
-% OUT.DIM_std=std(tmp,0,'all','omitnan')/sqrt(Npara*Nreal)*ones(Npara,1);
-
-tmp=vertcat(DIM_FT{:});
-OUT.DIM_FT_avrg=mean(tmp,'all','omitnan')*ones(Npara,1);
-OUT.DIM_FT_std=std(tmp,0,'all','omitnan')/sqrt(Npara*Nreal)*ones(Npara,1);
-
-%% Conditions number
-tmp=vertcat(COND{:});
-OUT.COND_avrg=mean(tmp,'all','omitnan')*ones(Npara,1);
-OUT.COND_std=std(tmp,0,'all','omitnan')/sqrt(Npara*Nreal)*ones(Npara,1);
-
-tmp=vertcat(COND_TOTAL{:});
-OUT.COND_TOTAL_avrg=mean(tmp,'all','omitnan')*ones(Npara,1);
-OUT.COND_TOTAL_std=std(tmp,0,'all','omitnan')/sqrt(Npara*Nreal)*ones(Npara,1);
-
-%% Angles
-n = size(ANGLES,1);
-if(n>Npara)
-    ANGLES(n)=[];
-end
-matSize = size(ANGLES{1},1); 
-B = reshape(cell2mat(ANGLES'),matSize,[],Nreal,Npara);
-B = mean(B,3,'omitnan');
-B = mean(B,4,'omitnan');
-for i=1:size(OUT.ANGLES_avrg,1)
-    OUT.ANGLES_avrg(i,:,:)=B;
-end
-
-%% maximum Floquet multiplier
-tmp=vertcat(FLOQUET{:});
-OUT.FLOQUET_avrg=mean(tmp,'all','omitnan')*ones(Npara,1);
-OUT.FLOQUET_std=std(tmp,0,'all','omitnan')/sqrt(Npara*Nreal)*ones(Npara,1);
-
-%% Subspace angles
-tmp=vertcat(PRINCIPAL_ANGLES{:});
-for i=1:size(tmp,2)
-    OUT.PRINCIPAL_ANGLES_avrg(:,i)=mean(tmp(:,i),'all','omitnan')*ones(Npara,1);
-    OUT.PRINCIPAL_ANGLES_std(:,i)=std(tmp(:,i),0,'all','omitnan')/sqrt(Npara*Nreal)*ones(Npara,1);
-end
-
-end
-
 function Set_CCxC_scan_FigureProperties(ah,X,plotpara)
 % ah = axis handle
 
@@ -1035,4 +937,81 @@ else
         outdata{i,1}=nan([parameters.Nreal,Narray2]);
     end
 end
+end
+
+function plot_angles(X,DATA,plotpara,colour,titlestr,Nang,varargin)
+
+angles_avrg=DATA.ANGLES_avrg;
+angles_ci_lower=DATA.ANGLES_ci_lower;
+angles_ci_upper=DATA.ANGLES_ci_upper;
+
+anglesmodeflag=0;
+argidx = 1;
+while argidx<=length(varargin)
+    if strcmpi( varargin{argidx}, 'mode' )
+        anglemodestr=varargin{argidx+1};
+        if strcmpi(anglemodestr,'signal') % default option
+            anglesmodeflag=0;
+        elseif strcmpi(anglemodestr,'signal noise') || strcmpi( anglemodestr, 'noise signal' )
+            anglesmodeflag=1;
+        elseif strcmpi(anglemodestr,'noise noise' )
+            anglesmodeflag=2;
+        else
+            error('Wrong anglemode string.');
+        end
+        argidx=argidx+2;
+    else
+        argidx=argidx+1;
+    end
+end
+
+if(anglesmodeflag==0)
+    kidx=1:2:(2*plotpara.Ncomp);
+    jidx=@(k)(1:2:(k-1));
+elseif(anglesmodeflag==1)
+    kidx=[2:2:(2*plotpara.Ncomp) (2*plotpara.Ncomp+1):(2*plotpara.Ncomp+Nang)];
+    jidx=@(k) 1:(2*plotpara.Ncomp);
+    % jidx=@(k)jidx_signal_noise(k,plotpara.Ncomp,Nang);
+elseif(anglesmodeflag==2)
+    kidx=(2*plotpara.Ncomp+1):(2*plotpara.Ncomp+1+Nang);
+    jidx=@(k)(2*plotpara.Ncomp+1):(k-1);
+end
+kidx(kidx>=size(angles_avrg,3))=[];
+% nexttile;
+hold on;
+for k=kidx
+    for j=jidx(k)
+        if(all(angles_avrg(:,k+1,j+1)~=0))
+            fill([X; flipud(X)],[angles_ci_upper(:,k+1,j+1); flipud(angles_ci_lower(:,k+1,j+1))], ...
+            colour,'EdgeColor', 'none', 'FaceAlpha', 0.4);
+            plot(X,angles_avrg(:,k+1,j+1),'-','Color',colour,'Linewidth',plotpara.LW);
+        end
+    end
+end
+
+ylim([0 100]);
+ylabel('Angle (deg.)','FontSize',plotpara.FS);
+Set_CCxC_scan_FigureProperties(gca,X,plotpara);
+title(titlestr); ax = gca; ax.TitleFontSizeMultiplier = 0.8;
+end
+
+function plot_R(X,DATA,plotpara,col)
+
+R=real(acosd(DATA.R_avrg));
+R_ci_lower=real(acosd(DATA.R_ci_lower));
+R_ci_upper=real(acosd(DATA.R_ci_upper));
+
+nexttile;
+hold on;
+for k=1:size(R(1,:,:),2)
+    for j=1:(k-1)
+        fill([X; flipud(X)],[R_ci_upper(:,k,j); flipud(R_ci_lower(:,k,j))], ...
+            col,'EdgeColor', 'none', 'FaceAlpha', 0.4);
+        plot(X,R(:,k,j),'-','Color',col,'Linewidth',plotpara.LW);
+    end
+end
+
+ylim([0 100]);
+ylabel('Angle (deg.)','FontSize',plotpara.FS);
+Set_CCxC_scan_FigureProperties(gca,X,plotpara);
 end

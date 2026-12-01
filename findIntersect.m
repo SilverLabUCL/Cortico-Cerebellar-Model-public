@@ -35,7 +35,11 @@ else
         idxrng = max(1, ixv(k)-nsteps) : min(L,ixv(k)+nsteps);
         xrange=[xint(idxrng(1)) xint(idxrng(end))];
         % find intersection between pointwise curves
+        try
         tintersect(k) = fzero(@zerofun,xrange);
+        catch
+            tintersect=[];
+        end
     end
     if(isempty(tintersect))
         tintersect=NaN(numel(x),1);
@@ -45,7 +49,6 @@ end
 % define function which will equal zero when curves intersect
 % interpolate to find values between defined points
     function val = zerofun(xq)
-        % val = interp1(x,y1,xq) - interp1(x,y2,xq);
         val = interp1(xint,y1int,xq) - interp1(xint,y2int,xq);
     end
 end

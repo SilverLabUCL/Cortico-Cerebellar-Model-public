@@ -139,7 +139,6 @@ learnflag=parameters.flags.learnflag;
 if(learnflag==100)
     X=unique(parameters.sigmaN);
     Xstr='\sigma_N';
-    savestr='sigN';
     sNflag=1;
     % replace sigmaN=0 with finite value in order to plot on log-scale
     X(1)=X(2)/10;
@@ -149,16 +148,13 @@ elseif(learnflag==102)
 elseif(learnflag==107)
     X=unique(parameters.Ncomp);
     Xstr='Ncomp';
-    savestr='Ncomp';
 elseif(learnflag==108)
     X=unique(parameters.sigAmp);
     Xstr='Signal Amp';
-    savestr='sigAmp';
     xlogflag=1;
 elseif(learnflag==109)
     X=unique(parameters.lambda);
     Xstr='Fundamental freq. (Hz)';
-    savestr='lambda';
     xlogflag=1;
 elseif(learnflag==110)
     X=unique(parameters.Tlearn)*unique(parameters.lambda);
@@ -166,14 +162,12 @@ elseif(learnflag==110)
 elseif(learnflag==113)
     X=unique(parameters.g);
     Xstr='g';
-    savestr='g';
 elseif(learnflag==114)
     X=unique(parameters.eta);
     Xstr='\eta (1/s)';
 elseif(learnflag==118)
     X=parameters.Phi;
     Xstr='\phi';
-    savestr='Phi';
 elseif(learnflag==119)
     X=parameters.Ampmod;
     Xstr='Ampmod';
@@ -184,20 +178,16 @@ elseif(learnflag==120)
 elseif(learnflag==123)
     X=parameters.fc_avrg;
     Xstr='Frac. of active FFL units (dummy)';
-    savestr='fcoding_dummy';
 elseif(learnflag==128)
     X=acosd(parameters.rho_Wfb12);
     Xstr='angle Wfb12';
-    savestr='rho12';
 elseif(learnflag==129)
     X=unique(parameters.sigAmp_intf);
     Xstr='Intf. signal Amp';
-    savestr='sigAmpintf';
     xlogflag=1;
 elseif(learnflag==131)
     X=unique(parameters.GCgain);
     Xstr='GC gain dummy';
-    savestr='GCgain_dummy';
     xlogflag=1;
 end
 
@@ -223,16 +213,6 @@ interferenceflag=parameters.flags.interferenceflag;
 if(length(data.simcount)<Nreal*Npara)
     Npara=size(data.time_test,1)-1;
     X=X(1:Npara);
-end
-
-%% filename
-if(saveflag==1)
-    if(interferenceflag>0)
-        intfname=['_Nintf' num2str(data.parameters.Ncomp_intf) ];
-    else
-        intfname='';
-    end
-    filename=[savestr '_Ncomp' num2str(Ncomp) intfname '_' data.parameters.learningrule '_' filenamestr];
 end
 
 %% extract learning performance, measures, stats etc.
@@ -640,7 +620,7 @@ if(Nflags>0)
     end
 
     if(saveflag==1)
-        filenamefull=['temp_figures/scan_' filename];
+        filenamefull=['matlab_figures/' filenamestr];
         saveas(f1,filenamefull,'svg');
     end
 
@@ -757,7 +737,7 @@ if(ERRdistrbflag)
     sy=10;
     Xdistrb=X+randn(1,Nreal)*0.01;
     if(saveflag==1)
-        % MS=2;
+        MS=2;
         sx=4.5;
         sy=sx;
         % Fwidth=sx*Nflags/nr;
@@ -776,7 +756,7 @@ if(ERRdistrbflag)
 
     nexttile;
     hold on;
-    plot(Xdistrb,RNN.RMSE_distrb,'o','MarkerEdgeColor','None','Markerfacecolor',ctxcolour,'color',ctxcolour);
+    scatter(Xdistrb,RNN.RMSE_distrb,MS,ctxcolour,'filled','MarkerEdgeColor','None');
     plot(X,RNN.RMSE_test,'-','color',ctxcolour*0.7);
     if(medianflag)
         plot(X,RNN.RMSE_median_test,'-.','color',ctxcolour*0.7);
@@ -791,7 +771,7 @@ if(ERRdistrbflag)
     if(floquetflag)
         nexttile;
         hold on;
-        plot(Xdistrb,RNN.FLOQUET_distrb,'o','MarkerEdgeColor','None','Markerfacecolor',ctxcolour,'color',ctxcolour);
+        scatter(Xdistrb,RNN.FLOQUET_distrb,MS,ctxcolour,'filled','MarkerEdgeColor','None');
         plot(X,RNN.FLOQUET_avrg,'-','color',ctxcolour*0.7);
         if(medianflag)
             plot(X,RNN.FLOQUET_median,'-.','color',ctxcolour*0.7);
@@ -806,7 +786,7 @@ if(ERRdistrbflag)
     end
 
     if(saveflag==1)
-        filenamefull=['temp_figures/ERRdistrb_' filename];
+        filenamefull=['matlab_figures/ERRdistrb_' filenamestr];
         saveas(ferrdistrb,filenamefull,'svg');
     end
 

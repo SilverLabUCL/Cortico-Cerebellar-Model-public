@@ -209,15 +209,6 @@ elseif(learnflag==129)
     Xstr='Intf. signal Amp';
     savestr='sigAmpintf';
     xlogflag=1;
-elseif(learnflag==131)
-    X=unique(parameters.GCgain);
-    Xstr='GC gain';
-    savestr='GC gain';
-    xlogflag=1;
-elseif(learnflag==132)
-    X=acosd(parameters.rho_Wfb13);
-    Xstr='angle Wfb13';
-    savestr='rho13';
 end
 
 Ncomp=max(parameters.Ncomp);
@@ -309,6 +300,9 @@ Nflags=trainflag+dimflag+RMSEflag+meanRMSEflag+condflag...
 sx=8;
 sy=10;
 nr=2;
+Fwidth=sx+sx*Nflags/nr;
+tilestr='compact';
+paddstr='compact';
 if(saveflag==1)
     nr=1;
     sx=4.5;
@@ -318,10 +312,6 @@ if(saveflag==1)
     paddstr='tight';
     FS=10;
     MS=4;
-else
-    Fwidth=sx+sx*Nflags/nr;
-    tilestr='compact';
-    paddstr='compact';
 end
 
 % plot parameters
@@ -345,20 +335,24 @@ if(Nflags>0)
         hold on;
 
         Y=[];
-        Z=[];
+        % Z=[];
+        Zu=[];
+        Zl=[];
         for i=1:NS
             if(medianflag)
                 Y=[Y; NET{i}.RMSE_median_test(index)];
             else
                 Y=[Y; NET{i}.RMSE_test(index)];
-                Z=[Z; NET{i}.RMSE_SD_test(index)];
+                % Z=[Z; NET{i}.RMSE_SD_test(index)];
+                Zu=[Zu; NET{i}.RMSE_ci_upper(index)-NET{i}.RMSE_test(index)];
+                Zl=[Zl; NET{i}.RMSE_ci_lower(index)-NET{i}.RMSE_test(index)];
             end
         end
         b=bar(1:NS,Y,'LineStyle','none','FaceColor','flat');
         for i=1:NS
             b.CData(i,:) = clr{i};
         end
-        errorbar(1:NS,Y,Z,Z,'LineStyle','none','Color','k');
+        errorbar(1:NS,Y,Zl,Zu,'LineStyle','none','Color','k');
 
         xlim([0.5 NS+0.5]);
         set(gca,'xTick',1:NS);
@@ -587,16 +581,19 @@ if(Nflags>0)
         hold on;
 
         Y=[];
-        Z=[];
+        Zu=[];
+        Zl=[];
         for i=1:NS
             Y=[Y; NET{i}.FULLSINEPROD_avrg(index)];
-            Z=[Z; NET{i}.FULLSINEPROD_std(index)];
+            % Z=[Z; NET{i}.FULLSINEPROD_std(index)];
+            Zu=[Zu; NET{i}.FULLSINE_ci_upper(index)-NET{i}.FULLSINEPROD_avrg(index)];
+            Zl=[Zl; NET{i}.FULLSINE_ci_lower(index)-NET{i}.FULLSINEPROD_avrg(index)];
         end
         b=bar(1:NS,Y,'LineStyle','none','FaceColor','flat');
         for i=1:NS
             b.CData(i,:) = clr{i};
         end
-        errorbar(1:NS,Y,Z,Z,'LineStyle','none','Color','k');
+        errorbar(1:NS,Y,Zl,Zu,'LineStyle','none','Color','k');
 
         xlim([0.5 NS+0.5]);
         set(gca,'xTick',1:NS);
@@ -729,6 +726,8 @@ function OUT=extract_stats_v3 (parameters,Npara,data,typestring,outlthr)
 Nreal=parameters.Nreal;     % number of repititions / network realisations
 Ncomp=parameters.Ncomp(end);
 
+t_value = tinv(0.975, Nreal - 1);
+
 ERRoutlierflag=parameters.ERRoutlierflag;
 
 % get relevant data
@@ -755,13 +754,16 @@ OUT.RMSE_SD_test=zeros(Npara,1);
 OUT.RMSE_median_test=zeros(Npara,1);
 
 OUT.DIM_avrg=zeros(Npara,size(DIM,2));
+OUT.DIM_std=zeros(Npara,size(DIM,2));
 OUT.DIM_FT_avrg=zeros(Npara,size(DIM_FT,2));
 OUT.DIM_FT_std=zeros(Npara,size(DIM_FT,2));
 
 OUT.COND_avrg=zeros(Npara,size(COND,2));
+OUT.COND_std=zeros(Npara,size(COND,2));
 OUT.COND_TOTAL_avrg=zeros(Npara,size(COND_TOTAL,2));
 OUT.COND_TOTAL_std=zeros(Npara,size(COND_TOTAL,2));
 
+OUT.FLOQUET_distrb=zeros(Npara,Nreal);
 OUT.FLOQUET_avrg=zeros(Npara,size(FLOQUET,2));
 OUT.FLOQUET_std=zeros(Npara,size(FLOQUET,2));
 OUT.FLOQUET_median=zeros(Npara,size(FLOQUET,2));
@@ -832,17 +834,39 @@ for i=1:Npara
 
     OUT.RMSE_median_test(i)=median(RMSE_test{i},'all','omitnan');
 
+    OUT.RMSE_ci_lower(i) = OUT.RMSE_test(i) - OUT.RMSE_SD_test(i) * t_value;
+    OUT.RMSE_ci_upper(i) = OUT.RMSE_test(i) + OUT.RMSE_SD_test(i) * t_value;
+    if(ERRoutlierflag)
+        if(OUT.RMSE_ci_upper(i)>outlthr)
+            OUT.RMSE_ci_upper(i)=outlthr;
+        end
+    end
+
     %% dimensionality
     OUT.DIM_avrg(i,:)=mean(DIM{i},'omitnan');
+    OUT.DIM_std(i,:)=std(DIM{i},'omitnan')/sqrt(Nreal);
+
+    OUT.DIM_ci_lower(i) = OUT.DIM_avrg(i) - OUT.DIM_std(i) * t_value;
+    OUT.DIM_ci_upper(i) = OUT.DIM_avrg(i) + OUT.DIM_std(i) * t_value;
 
     %% FT dimensionality
     OUT.DIM_FT_avrg(i,:)=mean(DIM_FT{i},'omitnan');
     OUT.DIM_FT_std(i,:)=std(DIM_FT{i},'omitnan')/sqrt(Nreal);
 
+    OUT.DIM_FT_ci_lower(i) = OUT.DIM_FT_avrg(i) - OUT.DIM_FT_std(i) * t_value;
+    OUT.DIM_FT_ci_upper(i) = OUT.DIM_FT_avrg(i) + OUT.DIM_FT_std(i) * t_value;
+
     %% Condition number
     OUT.COND_avrg(i,:)=mean(COND{i},'omitnan');
+    OUT.COND_std(i,:)=std(COND{i},'omitnan')/sqrt(Nreal);
     OUT.COND_TOTAL_avrg(i,:)=mean(COND_TOTAL{i},'omitnan');
     OUT.COND_TOTAL_std(i,:)=std(COND_TOTAL{i},'omitnan')/sqrt(Nreal);
+
+    OUT.COND_ci_lower(i) = OUT.COND_avrg(i) - OUT.COND_std(i) * t_value;
+    OUT.COND_ci_upper(i) = OUT.COND_avrg(i) + OUT.COND_std(i) * t_value;
+
+    OUT.COND_TOTAL_ci_lower(i) = OUT.COND_TOTAL_avrg(i) - OUT.COND_TOTAL_std(i) * t_value;
+    OUT.COND_TOTAL_ci_upper(i) = OUT.COND_TOTAL_avrg(i) + OUT.COND_TOTAL_std(i) * t_value;
 
     %% maximum Floquet multiplier
     OUT.FLOQUET_avrg(i,:)=mean(FLOQUET{i},'omitnan');
@@ -852,13 +876,29 @@ for i=1:Npara
     %% fraction of maximum Floquet multiplier > threshold
     OUT.FLOQUET_frac(i)=mean(FLOQUET{i}(:,1)>parameters.FMcutoff);
 
+    z = norminv(0.975);  % 95% confidence level
+
+    % Wilson confidence interval for a binomial proportion
+    denom = 1 + z^2 ./ Nreal;
+    center = (OUT.FLOQUET_frac(i) + z^2 ./ (2*Nreal)) ./ denom;
+    half_width = (z ./ denom) .* sqrt(OUT.FLOQUET_frac(i) .* (1-OUT.FLOQUET_frac(i)) ./ Nreal + z^2 ./ (4*Nreal.^2));
+
+    OUT.FLOQUET_frac_ci_lower(i) = center - half_width;
+    OUT.FLOQUET_frac_ci_upper(i) = center + half_width;
+
     %% Principal angles
     OUT.PRINCIPAL_ANGLES_avrg(i,:)=mean(PRINCIPAL_ANGLES{i},'omitnan');
     OUT.PRINCIPAL_ANGLES_std(i,:)=std(PRINCIPAL_ANGLES{i},'omitnan')/sqrt(Nreal);
 
+    OUT.PRINCIPAL_ANGLES_ci_lower(i,:) = OUT.PRINCIPAL_ANGLES_avrg(i,:) - OUT.PRINCIPAL_ANGLES_std(i,:) * t_value;
+    OUT.PRINCIPAL_ANGLES_ci_upper(i,:) = OUT.PRINCIPAL_ANGLES_avrg(i,:) + OUT.PRINCIPAL_ANGLES_std(i,:) * t_value;
+
     %% spanning vector angles
     OUT.ANGLES_avrg(i,:,:)=mean(ANGLES{i},3,'omitnan');
     OUT.ANGLES_std(i,:,:)=std(ANGLES{i},0,3,'omitnan')/sqrt(Nreal);
+
+    OUT.ANGLES_ci_lower(i,:,:) = OUT.ANGLES_avrg(i,:,:) - OUT.ANGLES_std(i,:,:) * t_value;
+    OUT.ANGLES_ci_upper(i,:,:) = OUT.ANGLES_avrg(i,:,:) + OUT.ANGLES_std(i,:,:) * t_value;
 
     %% spanning vector norms
     OUT.NORMS_avrg(i,:)=mean(NORMS{i},'omitnan');
@@ -868,6 +908,9 @@ for i=1:Npara
     sidx=1:2:(2*Ncomp);
     OUT.NORMS_task_avrg(i)=mean(OUT.NORMS_avrg(i,sidx+1));
     OUT.NORMS_task_std(i)=sqrt(sum(OUT.NORMS_std(i,sidx+1).^2))/Ncomp;
+
+    OUT.NORMS_task_ci_lower(i) = OUT.NORMS_task_avrg(i) - OUT.NORMS_task_std(i) * t_value;
+    OUT.NORMS_task_ci_upper(i) = OUT.NORMS_task_avrg(i) + OUT.NORMS_task_std(i) * t_value;
 
     %% readout weight norms
     OUT.WNORM_avrg(i)=mean(WNORM{i},'omitnan');
