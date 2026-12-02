@@ -11,7 +11,9 @@ flags=jsondecode(str);
 
 CORTEXONLY=flags.cortexonlyflag;
 if(CORTEXONLY==1)
-    disp('Data from cortex-only simulation.');
+    disp('Data from RNN_only simulation.');
+else
+    disp('Data from RNN+FFL simulation.');
 end
 
 %% read json file for parameters

@@ -1,7 +1,7 @@
 # Command-line options and parameters
 
 This document describes the most important command-line options of the two simulation programs
-(`RNN_only.out` and `RNN+FFL.out`)..
+(`RNN_only.out` and `RNN+FFL.out`).
 The options are parsed with [Boost.Program_options](https://www.boost.org/doc/libs/release/doc/html/program_options.html).
 The full list can be printed via `--help`:
 
@@ -24,18 +24,17 @@ The full list can be printed via `--help`:
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `--help` | – | – | Print the list of options and exit |
-| `--seed` | int | `-1` | Random number seed. The default `-1` is a fixed seed: results are deterministic |
-| `--Nreal` | int | `10` | Number of network realisations (repetitions); the paper uses 50 |
+| `--seed` | int | `-1` | Random number seed |
+| `--Nreal` | int | `10` | Number of network realisations (repetitions) |
 | `--noise` | string | `none` | Noise mode, see [Allowed values and flags](#allowed-values-and-flags) |
 | `--Floquet` | string | `OFF` | Calculate Floquet multipliers (`ON`/`OFF`) |
 | `--ROwrite` | string | `OFF` | Write the read-out unit output to file (`ON`/`OFF`); see [Output files](../README.md#7-output-files) |
-| `--INT_delta_abs` | double | `1e-3` | Target absolute error of the numerical integration |
-| `--INT_delta_rel` | double | `1e-3` | Target relative error of the numerical integration |
 
 ### Input / target signal options
 
 | Option | Type | Default | Description |
 |---|---|---|---|
+| `--interference_signal` | string | `OFF` | Add artifical external input signal: `ON`, `OFF` or `GCs` |
 | `--lambda` | double | `5` | Fundamental frequency of the signal (multiplier that scales the signal frequencies) |
 | `--Ncomp` | int | `1` | Number of frequency components of the target signal |
 
@@ -62,18 +61,19 @@ The full list can be printed via `--help`:
 | `--activation_function` | string | `tanh` | Activation function of the RNN units: `tanh` or `linear` |
 | `--sigmaN` | double | `5e-3` | Standard deviation of the noise added to the RNN units |
 
-### FFL options
+### FFL options (only in `RNN+FFL.out`)
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `--Ngc` | int | `500` | Number of GCs |
-| `--sigmaNgc` | double | `5e-3` | Standard deviation of the noise added to the GCs (the default equals the default of `--sigmaN`, see the note below) |
-| `--activation_function_GC` | string | `softplus` | Activation function of the GCs: `relu`, `tanh`, `softplus` or `linear` |
-| `--taugc_mode` | string | `OFF` | GC time constants: `ON`, `OFF` or `HETERO` |
-| `--GoC_mode` | string | `MFSD` | Golgi cell mode: `ON`, `OFF` or `MFSD` |
-| `--Wgoc` | double | `0.75` | Average GoC to GC weight |
-| `--sp_alpha` | double | `20` | Sharpness of the GC softplus function |
-| `--fc_avrg` | double | `0.5` | Average GC coding level |
+| `--Ngc` | int | `500` | Number of FFL units |
+| `--sigmaNgc` | double | `5e-3` | Standard deviation of the noise added to the FFL units (the default equals the default of `--sigmaN`, see the note below) |
+| `--activation_function_GC` | string | `softplus` | Activation function of the FFL units: `relu`, `tanh`, `softplus` or `linear` |
+| `--taugc_mode` | string | `OFF` | FFL unit time constants: `ON`, `OFF` or `HETERO` |
+| `--GoC_mode` | string | `MFSD` | Golgi cell mode: `OFF` or `MFSD` |
+| `--Wgoc` | double | `0.75` | Average GoC to FFL unit weight |
+| `--sp_alpha` | double | `20` | Sharpness of the FFL unit softplus function |
+| `--fc_avrg` | double | `0.5` | Average FFL unit coding level |
+| `--GCgain` | double | `1.0` | FFL unit gain |
 
 ## Allowed values and flags
 
@@ -83,12 +83,12 @@ scan). Any other value than those listed makes the program stop with an error.
 
 | Option | Flag variable | Allowed values (flag value) | Default |
 |---|---|---|---|
-| `--signaltype` | `signalflag` | `quadruple_sine` (0), `sine` (22), `cosine_fixed` (23), `zero_signal` (−1) | `cosine_fixed` |
 | `--noise` | `noiseflag` | `none` (−1), `constant` (0), `proportional` (1) | `none` |
 | `--LRule` | `LRflag` | `RLS` (0), `DELTA` (1), `LS` (2), `RR` (3), `PINV` (4) | `LS` |
 | `--activation_function` | `actfuncflag` | `tanh` (0), `linear` (1) | `tanh` |
 | `--activation_function_GC` | `actfuncflag_GC` | `relu` (0), `softplus` (1), `linear` (2), `tanh` (3) | `softplus` |
-| `--GoC_mode` | `gocmodeflag` | `OFF` (0), `ON` (1), `MFSD` (3) | `MFSD` |
+| `--GoC_mode` | `gocmodeflag` | `OFF` (0), `MFSD` (3) | `MFSD` |
+| `--interference_signal` | `intrfflag` | `OFF` (0), `ON` (1), `GCs` (2) | `OFF` |
 | `--tau_mode` | `taudistrbflag` | `OFF` (0), `ON` (1) | `OFF` |
 | `--taugc_mode` | `taugcmodeflag` | `OFF` (0), `ON` (1), `HETERO` (2) | `OFF` |
 | `--Floquet` | `floquetflag` | `OFF` (0), `ON` (1) | `OFF` |
@@ -107,16 +107,16 @@ scan). Any other value than those listed makes the program stop with an error.
 | `scan_Wgoc` | 106 | Scan over `--Wgoc` |
 | `scan_Ncomp` | 107 | Scan over `--Ncomp` |
 | `scan_sigAmp` | 108 | Scan over `--sigAmp` |
-| `scan_lambda` | 109 | Scan over `--lambda` (used in test simulations 3 and 4) |
+| `scan_lambda` | 109 | Scan over `--lambda`  |
 | `scan_Tlearn` | 110 | Scan over `--T_learn` |
 | `scan_g` | 113 | Scan over `--g` |
 | `scan_eta` | 114 | Scan over `--delta_eta` |
 | `scan_sigmaLS` | 120 | Scan over `--sigmaLS` |
-| `scan_fcoding` | 123 | Scan over the GC coding level (fc_avrg) |
+| `scan_fcoding` | 123 | Scan over the FFL unit coding level `--fc_avrg` |
 | `scan_sp_alpha` | 124 | Scan over `--sp_alpha` |
 | `scan_rho_Wfb12` | 128 | Scan over `--rho_Wfb12` |
 | `scan_sigAmp_intf` | 129 | Scan over `--sigAmp_intf` |
-| `scan_gain` | 131 | Scan over the GC gain `--sigAmp_intf`  |
+| `scan_gain` | 131 | Scan over the FFL unit gain `--GCgain`  |
 
 ## Parameters without a command-line option
 

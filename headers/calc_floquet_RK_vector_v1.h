@@ -116,10 +116,7 @@ int RK_Floquet_cortex_cereb_rhs_vector(double t, const double X[], double dX_dt[
 	for (int j=0; j<para.Nmf; j++) 	MF[j]=nuCx[para.Ncx_to_MF_idx[j]];
 
 	// Golgi cell
-	if(para.gocmodeflag==1){
-		GoC=arma::mean(nuGC);
-	}
-	else if(para.gocmodeflag==3){
+	if(para.gocmodeflag==3){
 		GoC=arma::stddev(MF);
 	}
 
@@ -208,7 +205,7 @@ int RK_Floquet_cortex_cereb_rhs_vector(double t, const double X[], double dX_dt[
 		}
 	}
 
-	// without Golgi cell feedback
+	// without Golgi cell
 	if(para.gocmodeflag==0){
 		if(para.actfuncflag==1 && para.actfuncflag_GC==2){
 			// linear RNN & linear GCs
@@ -222,23 +219,6 @@ int RK_Floquet_cortex_cereb_rhs_vector(double t, const double X[], double dX_dt[
 		else if(para.actfuncflag==0 && para.actfuncflag_GC<2){
 			// tanh RNN & cereb ReLu or softplus
 			arma::mat Weff=-para.I+(para.Wcortex+para.Wrank1*arma::diagmat(dPSI)*para.Wctxgc)*arma::diagmat(dPHI);
-			dvm_dt=arma::diagmat(para.inv_tau_distrb)*Weff *vm;
-		}
-	}
-	// with Golgi cell feedback
-	else if (para.gocmodeflag==1){
-		arma::mat Igc= arma::eye( para.Ngc, para.Ngc );
-		arma::mat Wtmp( para.Ngc, para.Ngc );
-		if(para.actfuncflag==1 && para.actfuncflag_GC<2){
-			// linear RNN & cereb ReLu or softplus
-			arma::mat Wtmp=arma::inv(Igc+para.Wgoc_distrb_scaled*arma::trans(dPSI));
-			arma::mat Weff=para.WrankN+para.Wrank1*arma::diagmat(dPSI)*Wtmp*para.Wctxgc;
-			dvm_dt=arma::diagmat(para.inv_tau_distrb)*Weff *vm;
-		}
-		else if(para.actfuncflag==0 && para.actfuncflag_GC<2){
-			// tanh RNN & cereb ReLu or softplus
-			arma::mat Wtmp=arma::inv(Igc+para.Wgoc_distrb_scaled*arma::trans(dPSI));
-			arma::mat Weff=-para.I+(para.Wcortex+para.Wrank1*arma::diagmat(dPSI)*Wtmp*para.Wctxgc)*arma::diagmat(dPHI);
 			dvm_dt=arma::diagmat(para.inv_tau_distrb)*Weff *vm;
 		}
 	}
@@ -331,10 +311,7 @@ int RK_Floquet_cortex_cereb_dyn_rhs_vector(double t, const double X[], double dX
 	for (int j=0; j<para.Nmf; j++) 	MF[j]=nuCx[para.Ncx_to_MF_idx[j]];
 
 	// Golgi cell
-	if(para.gocmodeflag==1){
-		GoC=arma::mean(nuGC);
-	}
-	else if(para.gocmodeflag==3){
+	if(para.gocmodeflag==3){
 		GoC=arma::stddev(MF);
 	}
 
@@ -400,7 +377,7 @@ int RK_Floquet_cortex_cereb_dyn_rhs_vector(double t, const double X[], double dX
 		}
 	}
 
-	// without Golgi cell feedback
+	// without Golgi cell
 	if(para.gocmodeflag==0){
 		if(para.actfuncflag==1 && para.actfuncflag_GC==2){
 			// linear RNN & cereb linear
@@ -420,25 +397,7 @@ int RK_Floquet_cortex_cereb_dyn_rhs_vector(double t, const double X[], double dX
 			dvm_dt=arma::diagmat(para.inv_tauALL_distrb)*Weff *vm;
 		}
 	}
-	// with Golgi cell feedback
-	else if (para.gocmodeflag==1){
-		if(para.actfuncflag==1 && para.actfuncflag_GC<2){
-			// linear RNN & cereb ReLu or softplus
-			arma::mat Wtmp = para.Igc+para.Wgoc_distrb_scaled*arma::trans(dPSI);
-			arma::mat AB = arma::join_horiz( para.WrankN, para.Wrank1*arma::diagmat(dPSI));
-			arma::mat CD = arma::join_horiz(para.Wctxgc,-Wtmp);
-			arma::mat Weff=arma::join_vert( AB, CD);
-			dvm_dt=arma::diagmat(para.inv_tauALL_distrb)*Weff *vm;
-		}
-		else if(para.actfuncflag==0 && para.actfuncflag_GC<2){
-			// tanh RNN & cereb ReLu or softplus
-			arma::mat Wtmp = para.Igc+para.Wgoc_distrb_scaled*arma::trans(dPSI);
-			arma::mat AB = arma::join_horiz( -para.I+para.Wcortex*arma::diagmat(dPHI), para.Wrank1*arma::diagmat(dPSI));
-			arma::mat CD = arma::join_horiz(para.Wctxgc*arma::diagmat(dPHI),-Wtmp);
-			arma::mat Weff=arma::join_vert( AB, CD);
-			dvm_dt=arma::diagmat(para.inv_tauALL_distrb)*Weff *vm;
-		}
-	}
+	// with Golgi cell
 	else if (para.gocmodeflag==3){
 		double SD_rate_mfs=GoC;
 		double avrg_rate_mfs=arma::mean(MF);
@@ -567,7 +526,7 @@ if(para.floquetflag==1){
 			// rank N matrix
 			para.WrankN=(-para.I+para.Wcortex);
 
-			// without Golgi cell feedback
+			// without Golgi cell
 			if(para.gocmodeflag==0){
 				if(para.actfuncflag==1 && para.actfuncflag_GC==2){
 					// linear RNN & cereb
@@ -577,12 +536,6 @@ if(para.floquetflag==1){
 				else if(para.actfuncflag==1 && para.actfuncflag_GC<2){
 					// linear RNN & cereb ReLu or softplus
 					para.Wctxgc=para.Wctxgc;
-				}
-			}
-			// with Golgi cell feedback
-			else if (para.gocmodeflag==1){
-				if(para.actfuncflag==1 && para.actfuncflag_GC<2){
-					// linear RNN & cereb ReLu or softplus
 				}
 			}
 			// with feedforward Golgi cell inhibition
@@ -607,7 +560,7 @@ if(para.floquetflag==1){
 			para.WrankN=-para.I + para.Wcortex;
 			para.Igc= arma::eye( para.Ngc, para.Ngc );
 
-			// without Golgi cell feedback
+			// without Golgi cell
 			if(para.gocmodeflag==0){
 				if(para.actfuncflag==1 && para.actfuncflag_GC==2){
 					// linear RNN & cereb

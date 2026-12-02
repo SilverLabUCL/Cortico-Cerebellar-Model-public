@@ -18,10 +18,7 @@ void update_rates(double t, const double X[], netpara &para) {
 		for (int j=0; j<para.Nmf; j++) 	MF[j]=para.nuCx[para.Ncx_to_MF_idx[j]];
 
 		// Golgi cell
-		if(para.gocmodeflag==1){
-			GoC=arma::mean(para.nuGC);
-		}
-		else if(para.gocmodeflag==3){
+		if(para.gocmodeflag==3){
 			GoC=arma::stddev(MF);
 		}
 

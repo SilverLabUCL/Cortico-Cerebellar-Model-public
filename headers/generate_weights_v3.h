@@ -175,7 +175,7 @@ void generate_weights(netpara &para) {
 		// Golgi-cell to GC weights
 		//*******************************
 		para.Wgoc_distrb=arma::zeros<arma::vec>(para.Ngc);
-		if(para.gocmodeflag==1 || para.gocmodeflag==3){
+		if(para.gocmodeflag==3){
 			for (int i=0;i<Ngc;i++){
 				para.Wgoc_distrb[i]=para.Wgoc;
 			}

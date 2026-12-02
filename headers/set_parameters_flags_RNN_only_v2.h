@@ -40,11 +40,11 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	para.phases={0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0};		// all phases of signal / interference signals
 	para.phases_intf={0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0};
 
-	// target signal: 'quadruple_sine', 'sine', 'cosine_fixed' or 'zero_signal'
-	para.signaltype="cosine_fixed";
+	// target signal: 'quadruple_sine', 'sine', 'cosine' or 'zero_signal'
+	para.signaltype="cosine";
 	// noise: 'constant', 'proportional' or 'none'
 	para.noisescaling="none";
-	// learn mode: 'cortex', 'none', 'repeat' or 'scan_...'
+	// learn mode: 'cortex', 'none' or 'scan_...'
 	para.learnmode="cortex";
 	// learning rule: 'RLS', 'LS', 'RR', 'PINV' or 'DELTA'
 	para.learningrule="LS";
@@ -85,7 +85,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 
 		po::options_description Input("Input/target signal(s) options", 240);
 		Input.add_options()
-			("signaltype", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.signaltype), "target signal: 'quadruple_sine', 'cosine_fixed'... ")
+			("signaltype", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.signaltype), "target signal: 'quadruple_sine', 'cosine'... ")
 			("interference_signal", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.interference_signal), "add interference signal: 'ON', 'OFF' or 'GCs' ")
 			("lambda", po::value<double>(&para.lambda)->default_value(para.lambda), "signal fundamental frequency")
 			("Ncomp", po::value<int>(&para.Ncomp)->default_value(para.Ncomp), "number of signal frequency components")
@@ -107,7 +107,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 
 		po::options_description Learning("Learning and testing options", 240);
 		Learning.add_options()
-			("learnmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.learnmode), "learn mode: 'cortex', 'cerebellum', 'none', 'repeat' or 'scan_...' ")
+			("learnmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.learnmode), "learn mode: 'cortex', 'none' or 'scan_...' ")
 			("LRule", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.learningrule), "learning rule: 'RLS', 'LS', 'RR', 'PINV' or 'DELTA' ")
 			("T_learn", po::value<double>(&para.duration_learn)->default_value(para.duration_learn), "length of learning phase (i.e. number of periods)")
 			("T_test", po::value<double>(&para.duration_test)->default_value(para.duration_test), "length of test phase  (i.e. number of periods)")
@@ -235,7 +235,6 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 //------------------------------------------------------------------------
 	if 		(para.learnmode == "cortex") 		para.learnflag=1;
     else if (para.learnmode == "none") 			para.learnflag=0;
-    else if (para.learnmode == "repeat") 		para.learnflag=99;
     else if (para.learnmode == "scan_sigmaN") 	para.learnflag=100;
     else if (para.learnmode == "scan_Nctx") 	para.learnflag=102;
     else if (para.learnmode == "scan_Ncomp") 	para.learnflag=107;
@@ -253,7 +252,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 
     if 		(para.signaltype == "quadruple_sine") 	para.signalflag=0;
     else if (para.signaltype == "sine") 			para.signalflag=22;
-    else if (para.signaltype == "cosine_fixed") 	para.signalflag=23;
+    else if (para.signaltype == "cosine") 	para.signalflag=23;
     else if (para.signaltype == "zero_signal") 		para.signalflag=-1;
     else {std::cerr <<"Bad signaltype string. \n";exit(EXIT_FAILURE);}
 

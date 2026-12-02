@@ -27,17 +27,13 @@ arma::vec set_scan_variables(int &Npara, int learnflag, netpara &para) {
 		para.algswitch=1;
 		para.Nrep=1;
 		Npara=1;
-		std::cout << "Learning with cortical readout unit." << std::endl;
+		std::cout << "Learning with RNN readout unit." << std::endl;
 	}
 	else if(learnflag==2){
 		para.algswitch=2;
 		para.Nrep=1;
 		Npara=1;
-		std::cout << "Learning with cerebellar cortex." << std::endl;
-	}
-	else if(learnflag==99){
-		Npara=1;
-		std::cout << "Repeated learning over " << para.Nreal << " initial conditions." << std::endl;
+		std::cout << "Learning with FFL readout unit." << std::endl;
 	}
 	else if(learnflag==100) {
 		Npara=SIGMAN.n_elem;

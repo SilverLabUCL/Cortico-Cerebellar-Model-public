@@ -54,11 +54,11 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	para.phases={0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0};		// all phases of signal / interference signals
 	para.phases_intf={0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0};
 
-	// target signal: 'quadruple_sine', 'sine', 'cosine_fixed',' or 'zero_signal'
-	para.signaltype="cosine_fixed";
+	// target signal: 'quadruple_sine', 'sine', 'cosine',' or 'zero_signal'
+	para.signaltype="cosine";
 	// noise: 'constant', 'proportional' or 'none'
 	para.noisescaling="none";
-	// learn mode: 'cortex', 'cerebellum', 'none', 'repeat' or 'scan_...'
+	// learn mode: 'cortex', 'cerebellum', 'none' or 'scan_...'
 	para.learnmode="cerebellum";
 	// learning rule: 'RLS', 'LS', 'RR', 'PINV' or 'DELTA'
 	para.learningrule="LS";
@@ -72,7 +72,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	para.fcodingmode="local";
 	// adjust GC gain: 'global', 'local', 'fixed', 'inverse_norm', 'matched_vectors'
 	para.gainmode="fixed";
-	// GoC mode: 'ON', 'OFF' or 'MFSD'
+	// GoC mode: 'OFF' or 'MFSD'
 	para.GoC_mode="MFSD";
 	// add interference signal: 'ON', 'OFF' or 'GCs'
 	para.interference_signal="OFF";
@@ -111,7 +111,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 
 		po::options_description Input("Input/target signal(s) options", 240);
 		Input.add_options()
-			("signaltype", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.signaltype), "target signal: 'quadruple_sine', 'cosine_fixed'... ")
+			("signaltype", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.signaltype), "target signal: 'quadruple_sine', 'cosine'... ")
 			("interference_signal", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.interference_signal), "add interference signal: 'ON', 'OFF' or 'GCs' ")
 			("lambda", po::value<double>(&para.lambda)->default_value(para.lambda), "signal fundamental frequency")
 			("Ncomp", po::value<int>(&para.Ncomp)->default_value(para.Ncomp), "number of signal frequency components")
@@ -141,7 +141,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 			("taugc_mode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.taugc_mode), "GC taus: 'ON', 'OFF' or 'HETERO' ")
 			("fcodingmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.fcodingmode), "GC coding level (global, local or fix threshold): 'global', 'local' ")
 			("gainmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.gainmode), "GC gain: 'global', 'local', 'fixed', 'inverse_norm', 'matched_vectors', 'local_matched' ")
-			("GoC_mode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.GoC_mode), "Golgi cell: 'ON', 'OFF' or 'MFSD' ")
+			("GoC_mode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.GoC_mode), "Golgi cell: 'OFF' or 'MFSD' ")
 			("Wgoc", po::value<double>(&para.Wgoc)->default_value(para.Wgoc), "GoC to GC weight average")
 			("Wgoc_SD", po::value<double>(&para.Wgoc_SD)->default_value(para.Wgoc_SD), "GoC to GC weight standard deviation")
 			("sp_alpha", po::value<double>(&para.sp_alpha)->default_value(para.sp_alpha), "sharpness of GC softplus function")
@@ -153,7 +153,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 
 		po::options_description Learning("Learning and testing options", 240);
 		Learning.add_options()
-			("learnmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.learnmode), "learn mode: 'cortex', 'cerebellum', 'none', 'repeat' or 'scan_...' ")
+			("learnmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.learnmode), "learn mode: 'cerebellum', 'none' or 'scan_...' ")
 			("LRule", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.learningrule), "learning rule: 'RLS', 'LS', 'RR', 'PINV' or 'DELTA' ")
 			("T_learn", po::value<double>(&para.duration_learn)->default_value(para.duration_learn), "length of learning phase (i.e. number of periods)")
 			("T_test", po::value<double>(&para.duration_test)->default_value(para.duration_test), "length of test phase  (i.e. number of periods)")
@@ -346,7 +346,6 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	if 		(para.learnmode == "cortex") 		para.learnflag=1;
     else if (para.learnmode == "cerebellum") 	para.learnflag=2;
     else if (para.learnmode == "none") 			para.learnflag=0;
-    else if (para.learnmode == "repeat") 		para.learnflag=99;
     else if (para.learnmode == "scan_sigmaN") 	para.learnflag=100;
     else if (para.learnmode == "scan_Nctx") 	para.learnflag=102;
     else if (para.learnmode == "scan_Ngc") 		para.learnflag=103;
@@ -368,7 +367,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 
     if 		(para.signaltype == "quadruple_sine") 	para.signalflag=0;
     else if (para.signaltype == "sine") 			para.signalflag=22;
-    else if (para.signaltype == "cosine_fixed") 	para.signalflag=23;
+    else if (para.signaltype == "cosine") 	para.signalflag=23;
     else if (para.signaltype == "zero_signal") 		para.signalflag=-1;
     else {std::cerr <<"Bad signaltype string. \n";exit(EXIT_FAILURE);}
 
@@ -416,7 +415,6 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	else {std::cerr <<"Bad MF_GC_connect string. \n";exit(EXIT_FAILURE);}
 
 	if (para.GoC_mode== "OFF") 						para.gocmodeflag=0;
-    else if (para.GoC_mode == "ON") 				para.gocmodeflag=1;
     else if (para.GoC_mode == "MFSD") 				para.gocmodeflag=3;
 	else {std::cerr <<"Bad GoC_mode string. \n";exit(EXIT_FAILURE);}
 
@@ -639,8 +637,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	else if (para.gainflag==4)	std::cout << "Gains set to inverse norm of first spanning vector." << std::endl;
 	else if (para.gainflag==5)	std::cout << "Gains set so as to match norms of first spanning vectors in RNN and GCs with GCgainmax = " << para.GCgainmax << std::endl;
 
-	if(para.gocmodeflag==1)			std::cout << "Adding GoC feedback with Wgoc = " << para.Wgoc <<std::endl;
-	else if(para.gocmodeflag==3)	std::cout << "Adding FF GoC inhibition based on MF SD with Wgoc = " << para.Wgoc <<std::endl;
+	if(para.gocmodeflag==3)	std::cout << "Adding FF GoC inhibition based on MF SD with Wgoc = " << para.Wgoc <<std::endl;
 
 	std::cout <<"----------------------------------------------------------------" << std::endl;
 	std::cout << "target signal: " << para.signaltype <<  " with Ncomp = " << para.Ncomp << ", lambda = "<< para.lambda << std::endl;
