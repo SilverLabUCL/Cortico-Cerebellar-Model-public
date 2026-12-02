@@ -455,9 +455,7 @@ elseif(flags.fcodingflag==2)
     data.parameters.threshold_mode='Adjusting GC coding level individually';
 end
 %% identify gain mode
-if(flags.gainflag==0)
-    data.parameters.gain_mode='Gains set globally via theory';
-elseif(flags.gainflag==1)
+if(flags.gainflag==1)
     data.parameters.gain_mode='Gains set globally based on population SD';
 elseif(flags.gainflag==2)
     data.parameters.gain_mode='Gains set locally based on individual SD';
@@ -467,12 +465,6 @@ elseif(flags.gainflag==4)
     data.parameters.gain_mode='Gains set to inverse norm of 1st spanning vector';
 elseif(flags.gainflag==5)
     data.parameters.gain_mode='Gains set globally such as to match 1st spanning vector norms';
-elseif(flags.gainflag==6)
-    data.parameters.gain_mode='Gains set locally (with identical SD) such as to match 1st spanning vector norms';
-elseif(flags.gainflag==7)
-    data.parameters.gain_mode=['Gains set locally to adjust maximum GC rate to GCmax =' num2str(data.parameters.GCmax)];
-elseif(flags.gainflag==8)
-    data.parameters.gain_mode='Gains set locally to match maximum RNN and GC rates';
 end
 %% identify GoC mode
 if(flags.gocmodeflag==0)
@@ -544,10 +536,6 @@ elseif(flags.learnflag==113)
 elseif(flags.learnflag==114)
     data.parameters.simtype='scan over delta eta';
 elseif(flags.learnflag==118)
-    data.parameters.simtype='scan over Phi';
-elseif(flags.learnflag==119)
-    data.parameters.simtype='scan over Ampmod';
-elseif(flags.learnflag==120)
     data.parameters.simtype='scan over sigmaLS';
 elseif(flags.learnflag==123)
     data.parameters.simtype='scan over average f_{coding}';

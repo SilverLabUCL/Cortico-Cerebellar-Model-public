@@ -3,7 +3,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 //------------------------------------------------------------------------
 // 	default parameters
 //------------------------------------------------------------------------
-  	para.DT = 0.001;			// integration time constant
+  	para.DT = 0.001;			// neural activity/output sampling time-step
   	para.DT_euler = 0.0001;		// integration time constant for euler test-phase
 	para.Ncx=500;				// number of RNN units
 	para.lambda=5;				// signal fundamental frequency
@@ -40,16 +40,14 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	para.phases={0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0};		// all phases of signal / interference signals
 	para.phases_intf={0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0};
 
-	// target signal: 'quadruple_sine', 'sine', 'cosine_fixed', 'test_signal' or 'zero_signal'
+	// target signal: 'quadruple_sine', 'sine', 'cosine_fixed' or 'zero_signal'
 	para.signaltype="cosine_fixed";
-	// scale noise with firing rate: 'constant', 'proportional', 'rate' or 'none'
+	// noise: 'constant', 'proportional' or 'none'
 	para.noisescaling="none";
 	// learn mode: 'cortex', 'none', 'repeat' or 'scan_...'
 	para.learnmode="cortex";
 	// learning rule: 'RLS', 'LS', 'RR', 'PINV' or 'DELTA'
 	para.learningrule="LS";
-	// testphase in 'closed' or 'open' loop or with open loop with noise exclusively: 'open noise'
-	para.loop_test="closed";
 	// activation function of reservoir units: 'tanh', 'linear' or 'relu'
 	para.activation_function="tanh";
 	// add interference signal: 'ON' or 'OFF'
@@ -111,7 +109,6 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 		Learning.add_options()
 			("learnmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.learnmode), "learn mode: 'cortex', 'cerebellum', 'none', 'repeat' or 'scan_...' ")
 			("LRule", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.learningrule), "learning rule: 'RLS', 'LS', 'RR', 'PINV' or 'DELTA' ")
-			("loop_test", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.loop_test), "loop type during test-phase: 'closed' or 'open'")
 			("T_learn", po::value<double>(&para.duration_learn)->default_value(para.duration_learn), "length of learning phase (i.e. number of periods)")
 			("T_test", po::value<double>(&para.duration_test)->default_value(para.duration_test), "length of test phase  (i.e. number of periods)")
 			("sigmaLS", po::value<double>(&para.sigmaLS)->default_value(para.sigmaLS), "regularisation for LS or RR")
@@ -146,10 +143,6 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 		if (vm["noise"].defaulted()==0)  {
 			tmp=vm["noise"].as< std::vector<std::string> >();
 			para.noisescaling= tmp[0];
-		}
-		if (vm["loop_test"].defaulted()==0)  {
-			tmp=vm["loop_test"].as< std::vector<std::string> >();
-			para.loop_test= tmp[0];
 		}
 		if (vm["activation_function"].defaulted()==0)  {
 			tmp=vm["activation_function"].as< std::vector<std::string> >();
@@ -251,20 +244,16 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
     else if (para.learnmode == "scan_Tlearn") 	para.learnflag=110;
     else if (para.learnmode == "scan_g") 		para.learnflag=113;
     else if (para.learnmode == "scan_eta") 		para.learnflag=114;
-    else if (para.learnmode == "scan_Phi") 		para.learnflag=118;
-    else if (para.learnmode == "scan_Ampmod") 	para.learnflag=119;
     else if (para.learnmode == "scan_sigmaLS") 	para.learnflag=120;
 	else if (para.learnmode == "scan_fcoding_dummy")para.learnflag=123;
     else if (para.learnmode == "scan_rho_Wfb12") 	para.learnflag=128;
 	else if (para.learnmode == "scan_sigAmp_intf")  para.learnflag=129;
 	else if (para.learnmode == "scan_gain_dummy") 	para.learnflag=131;
-    else if (para.learnmode == "scan_rho_Wfb13") 	para.learnflag=132;
     else {std::cerr <<"Bad learnmode string. \n";exit(EXIT_FAILURE);}
 
     if 		(para.signaltype == "quadruple_sine") 	para.signalflag=0;
     else if (para.signaltype == "sine") 			para.signalflag=22;
     else if (para.signaltype == "cosine_fixed") 	para.signalflag=23;
-    else if (para.signaltype == "cosine_sine") 		para.signalflag=24;
     else if (para.signaltype == "zero_signal") 		para.signalflag=-1;
     else {std::cerr <<"Bad signaltype string. \n";exit(EXIT_FAILURE);}
 
@@ -304,10 +293,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
     else if (para.ROwrite == "ON") 					para.ROwriteflag=1;
 	else {std::cerr <<"Bad ROwrite string. \n";exit(EXIT_FAILURE);}
 
-	if (para.loop_test == "open") 					para.loop_test_flag=0;
-    else if (para.loop_test == "closed") 			para.loop_test_flag=1;
-	else {std::cerr <<"Bad loop_test string. \n";exit(EXIT_FAILURE);}
-
+	para.loop_test_flag=1;
 //------------------------------------------------------------------------
 // resolve conflicting options
 //------------------------------------------------------------------------
@@ -321,15 +307,6 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	if(para.noiseflag==-1){
 		para.sigmaNgc=para.sigmaN=0;
 	}
-	if(para.learnflag==118){
-		// if target signal is neither combination of sines nor cosines set to cosine default
-		if(para.signalflag==22 || para.signalflag==23 || para.signalflag==24) {
-		}
-		else{
-			para.signaltype="cosine_fixed";
-			para.signalflag=23;
-		}
-	}
 	if(para.learnflag==120){
 		if(para.LRflag<2){
 			para.learningrule="LS";
@@ -338,7 +315,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	}
 
 	// check for incompatible interference signal parameters
-	if(para.intrfflag>0 && !(para.signalflag==22 || para.signalflag==23 || para.signalflag==24 || para.signalflag==25) ){
+	if(para.intrfflag>0 && !(para.signalflag==22 || para.signalflag==23) ){
 		std::cerr << "Target signal and interference signal incompatible." << std::endl;
 		std::cerr << std::endl;
 		exit(EXIT_FAILURE);
@@ -429,7 +406,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	}
 	std::cout <<"----------------------------------------------------------------" << std::endl;
 
-	if(para.LRflag==2 || para.LRflag==3) std::cout << "Learning rule: " << para.learningrule << " with sigmaLS = " << para.sigmaLS << " with test-phase in " << para.loop_test << " loop." << std::endl;
+	if(para.LRflag==2 || para.LRflag==3) std::cout << "Learning rule: " << para.learningrule << " with sigmaLS = " << para.sigmaLS << " with test-phase in " <<  "closed loop." << std::endl;
 	if(para.LRflag==4) std::cout << "Learning rule: " << para.learningrule << std::endl;
 	if(para.LRflag==0) std::cout << "Learning rule: " << para.learningrule << " with alpha = " << para.alpha  << std::endl;
 	if(para.LRflag==1) std::cout << "Learning rule: " << para.learningrule << " with eta_ini = " << para.delta_eta  << std::endl;

@@ -3,7 +3,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 //------------------------------------------------------------------------
 // 	default parameters
 //------------------------------------------------------------------------
-  	para.DT = 0.001;			// integration time constant
+  	para.DT = 0.001;			// neural activity/output sampling time-step
   	para.DT_euler = 0.0001;		// integration time constant for euler test-phase
 	para.Ncx=500;				// number of RNN units
 	para.Ngc=500;				// number of GCs
@@ -54,17 +54,15 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	para.phases={0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0};		// all phases of signal / interference signals
 	para.phases_intf={0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0};
 
-	// target signal: 'quadruple_sine', 'sine', 'cosine_fixed', 'test_signal' or 'zero_signal'
+	// target signal: 'quadruple_sine', 'sine', 'cosine_fixed',' or 'zero_signal'
 	para.signaltype="cosine_fixed";
-	// scale noise with firing rate: 'constant', 'proportional', 'rate' or 'none'
+	// noise: 'constant', 'proportional' or 'none'
 	para.noisescaling="none";
 	// learn mode: 'cortex', 'cerebellum', 'none', 'repeat' or 'scan_...'
 	para.learnmode="cerebellum";
 	// learning rule: 'RLS', 'LS', 'RR', 'PINV' or 'DELTA'
 	para.learningrule="LS";
-	// testphase in 'closed' or 'open' loop or with open loop with noise exclusively: 'open noise'
-	para.loop_test="closed";
-	// activation function of reservoir units: 'tanh', 'linear' or 'relu'
+	// activation function of reservoir units: 'tanh' or 'linear'
 	para.activation_function="tanh";
 	// activation function of GCs: 'relu', tanh, 'softplus' or 'linear'
 	para.activation_function_GC="softplus";
@@ -141,7 +139,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 			("activation_function_GC", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.activation_function_GC), "activation function of GCs: 'relu', 'tanh', 'softplus' or 'linear' ")
 			("MF_GC_connect", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.MF_GC_connect), "MF to GC connectivity: 'mixing' or 'simple' ")
 			("taugc_mode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.taugc_mode), "GC taus: 'ON', 'OFF' or 'HETERO' ")
-			("fcodingmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.fcodingmode), "GC coding level (global, local or fix threshold): 'global', 'local', 'fixed' ")
+			("fcodingmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.fcodingmode), "GC coding level (global, local or fix threshold): 'global', 'local' ")
 			("gainmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.gainmode), "GC gain: 'global', 'local', 'fixed', 'inverse_norm', 'matched_vectors', 'local_matched' ")
 			("GoC_mode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.GoC_mode), "Golgi cell: 'ON', 'OFF' or 'MFSD' ")
 			("Wgoc", po::value<double>(&para.Wgoc)->default_value(para.Wgoc), "GoC to GC weight average")
@@ -157,7 +155,6 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 		Learning.add_options()
 			("learnmode", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.learnmode), "learn mode: 'cortex', 'cerebellum', 'none', 'repeat' or 'scan_...' ")
 			("LRule", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.learningrule), "learning rule: 'RLS', 'LS', 'RR', 'PINV' or 'DELTA' ")
-			("loop_test", po::value< std::vector<std::string> >()->default_value(std::vector<std::string>(), para.loop_test), "loop type during test-phase: 'closed' or 'open'")
 			("T_learn", po::value<double>(&para.duration_learn)->default_value(para.duration_learn), "length of learning phase (i.e. number of periods)")
 			("T_test", po::value<double>(&para.duration_test)->default_value(para.duration_test), "length of test phase  (i.e. number of periods)")
 			("sigmaLS", po::value<double>(&para.sigmaLS)->default_value(para.sigmaLS), "regularisation for LS or RR")
@@ -192,10 +189,6 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 		if (vm["noise"].defaulted()==0)  {
 			tmp=vm["noise"].as< std::vector<std::string> >();
 			para.noisescaling= tmp[0];
-		}
-		if (vm["loop_test"].defaulted()==0)  {
-			tmp=vm["loop_test"].as< std::vector<std::string> >();
-			para.loop_test= tmp[0];
 		}
 		if (vm["activation_function"].defaulted()==0)  {
 			tmp=vm["activation_function"].as< std::vector<std::string> >();
@@ -365,21 +358,17 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
     else if (para.learnmode == "scan_Tlearn") 	para.learnflag=110;
     else if (para.learnmode == "scan_g") 		para.learnflag=113;
     else if (para.learnmode == "scan_eta") 		para.learnflag=114;
-    else if (para.learnmode == "scan_Phi") 		para.learnflag=118;
-    else if (para.learnmode == "scan_Ampmod") 	para.learnflag=119;
     else if (para.learnmode == "scan_sigmaLS") 	para.learnflag=120;
     else if (para.learnmode == "scan_fcoding") 	para.learnflag=123;
     else if (para.learnmode == "scan_sp_alpha") para.learnflag=124;
     else if (para.learnmode == "scan_rho_Wfb12") 	para.learnflag=128;
     else if (para.learnmode == "scan_sigAmp_intf") para.learnflag=129;
     else if (para.learnmode == "scan_gain") 	para.learnflag=131;
-    else if (para.learnmode == "scan_rho_Wfb13") 	para.learnflag=132;
     else {std::cerr <<"Bad learnmode string. \n";exit(EXIT_FAILURE);}
 
     if 		(para.signaltype == "quadruple_sine") 	para.signalflag=0;
     else if (para.signaltype == "sine") 			para.signalflag=22;
     else if (para.signaltype == "cosine_fixed") 	para.signalflag=23;
-    else if (para.signaltype == "cosine_sine") 		para.signalflag=24;
     else if (para.signaltype == "zero_signal") 		para.signalflag=-1;
     else {std::cerr <<"Bad signaltype string. \n";exit(EXIT_FAILURE);}
 
@@ -400,15 +389,11 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
     else if (para.fcodingmode == "local") 	para.fcodingflag=2;
 	else {std::cerr <<"Bad fcodingmode string. \n";exit(EXIT_FAILURE);}
 
-	if 		(para.gainmode == "global_theo") 	para.gainflag=0;
-    else if (para.gainmode == "global") 		para.gainflag=1;
+	if (para.gainmode == "global") 			para.gainflag=1;
     else if (para.gainmode == "local") 			para.gainflag=2;
     else if (para.gainmode == "fixed") 			para.gainflag=3;
     else if (para.gainmode == "inverse_norm") 	para.gainflag=4;
     else if (para.gainmode == "matched_vectors") para.gainflag=5;
-    else if (para.gainmode == "local_matched") 	para.gainflag=6;
-    else if (para.gainmode == "maxrate") 		para.gainflag=7;
-    else if (para.gainmode == "maxrate_matched") para.gainflag=8;
 	else {std::cerr <<"Bad gainmode string. \n";exit(EXIT_FAILURE);}
 
     if 		(para.interference_signal == "OFF") para.intrfflag=0;
@@ -456,9 +441,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
     else if (para.ROwrite == "ON") 					para.ROwriteflag=1;
 	else {std::cerr <<"Bad ROwrite string. \n";exit(EXIT_FAILURE);}
 
-	if (para.loop_test == "open") 					para.loop_test_flag=0;
-    else if (para.loop_test == "closed") 			para.loop_test_flag=1;
-	else {std::cerr <<"Bad loop_test string. \n";exit(EXIT_FAILURE);}
+	para.loop_test_flag=1;
 
 //------------------------------------------------------------------------
 // resolve conflicting options
@@ -482,15 +465,6 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 			std::cerr << "Learn- and fcoding-modes incompatible." << std::endl;
 			std::cerr << std::endl;
 			exit(EXIT_FAILURE);
-		}
-	}
-	if(para.learnflag==118){
-		// if target signal is neither combination of sines nor cosines set to cosine default
-		if(para.signalflag==22 || para.signalflag==23 || para.signalflag==24) {
-		}
-		else{
-			para.signaltype="cosine_fixed";
-			para.signalflag=23;
 		}
 	}
 	if(para.learnflag==120){
@@ -526,15 +500,8 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 		para.activation_function_GC = "linear";
 	}
 
-	// check for incompatible threshold & gain modes
-	if(para.fcodingflag>0 && para.gainflag==0){
-		std::cerr << "Threshold- and gain-modes incompatible." << std::endl;
-		std::cerr << std::endl;
-		exit(EXIT_FAILURE);
-	}
-
 	// check for incompatible interference signal parameters
-	if(para.intrfflag>0 && !(para.signalflag==22 || para.signalflag==23 || para.signalflag==24 || para.signalflag==25) ){
+	if(para.intrfflag>0 && !(para.signalflag==22 || para.signalflag==23) ){
 		std::cerr << "Target signal and interference signal incompatible." << std::endl;
 		std::cerr << std::endl;
 		exit(EXIT_FAILURE);
@@ -666,13 +633,11 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	else if(para.fcodingflag==2)	std::cout << "Adjusting GC coding levels individually with fc_avrg = " << para.fc_avrg << " and fc_SD = " <<  para.fc_SD <<std::endl;
 	else 							std::cout << "Adjusting thresholds by setting common value for theta." <<std::endl;
 
-	if(para.gainflag==0)		std::cout << "Gains set globally via theory." <<std::endl;
-	else if (para.gainflag==1) 	std::cout << "Gains set globally based on population SD with GCgainmax = " << para.GCgainmax <<std::endl;
+	if (para.gainflag==1) 	std::cout << "Gains set globally based on population SD with GCgainmax = " << para.GCgainmax <<std::endl;
 	else if (para.gainflag==2)	std::cout << "Gains set locally based on individual SD with GCgainmax = " << para.GCgainmax<<std::endl;
 	else if (para.gainflag==3)	std::cout << "Gains fixed globally to: " << para.GCgain_base << std::endl;
 	else if (para.gainflag==4)	std::cout << "Gains set to inverse norm of first spanning vector." << std::endl;
 	else if (para.gainflag==5)	std::cout << "Gains set so as to match norms of first spanning vectors in RNN and GCs with GCgainmax = " << para.GCgainmax << std::endl;
-	else if (para.gainflag==6)	std::cout << "Gains set 1) locally and 2) so as to match norms of first spanning vectors in RNN and GCs with GCgainmax = " << para.GCgainmax << std::endl;
 
 	if(para.gocmodeflag==1)			std::cout << "Adding GoC feedback with Wgoc = " << para.Wgoc <<std::endl;
 	else if(para.gocmodeflag==3)	std::cout << "Adding FF GoC inhibition based on MF SD with Wgoc = " << para.Wgoc <<std::endl;
@@ -694,7 +659,7 @@ int set_parameters_flags(netpara &para, int &argc, char* argv[]) {
 	}
 	std::cout <<"----------------------------------------------------------------" << std::endl;
 
-	if(para.LRflag==2 || para.LRflag==3) std::cout << "Learning rule: " << para.learningrule << " with sigmaLS = " << para.sigmaLS << " with test-phase in " << para.loop_test << " loop." << std::endl;
+	if(para.LRflag==2 || para.LRflag==3) std::cout << "Learning rule: " << para.learningrule << " with sigmaLS = " << para.sigmaLS << " with test-phase in " << "closed loop." << std::endl;
 	if(para.LRflag==4) std::cout << "Learning rule: " << para.learningrule << std::endl;
 	if(para.LRflag==0) std::cout << "Learning rule: " << para.learningrule << " with alpha = " << para.alpha  << std::endl;
 	if(para.LRflag==1) std::cout << "Learning rule: " << para.learningrule << " with eta_ini = " << para.delta_eta  << std::endl;

@@ -165,12 +165,6 @@ elseif(learnflag==113)
 elseif(learnflag==114)
     X=unique(parameters.eta);
     Xstr='\eta (1/s)';
-elseif(learnflag==118)
-    X=parameters.Phi;
-    Xstr='\phi';
-elseif(learnflag==119)
-    X=parameters.Ampmod;
-    Xstr='Ampmod';
 elseif(learnflag==120)
     X=parameters.sigmaLS;
     Xstr='\sigma_{LS}';

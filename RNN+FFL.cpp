@@ -178,14 +178,6 @@ int main (int argc, char* argv[]) {
 			para.delta_eta=SCANPARA(np);
 			std::cout << "delta_eta = " << para.delta_eta << std::endl;
 		}
-		else if(para.learnflag==118){
-			para.phi1=SCANPARA(np);
-			std::cout << "Phi1 = " << para.phi1 << std::endl;
-		}
-		else if(para.learnflag==119){
-			para.ampmod=SCANPARA(np);
-			std::cout << "Ampmod = " << para.ampmod << std::endl;
-		}
 		else if(para.learnflag==120){
 			para.sigmaLS=SCANPARA(np);
 			std::cout << "sigmaLS = " << para.sigmaLS << std::endl;
@@ -210,11 +202,6 @@ int main (int argc, char* argv[]) {
 			para.GCgain_base=SCANPARA(np);
 			std::cout << "GCgain_base = " << para.GCgain_base << std::endl;
 		}
-		else if(para.learnflag==132){
-			para.rho_Wfb13=SCANPARA(np);
-			std::cout << "rho_Wfb_13 = " << para.rho_Wfb13 << std::endl;
-		}
-
 	para.dt=para.DT/para.lambda;
 	para.dt_euler=para.DT_euler/para.lambda;
 	para.Tmax_learn = round(para.duration_learn/para.DT);

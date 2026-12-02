@@ -13,15 +13,12 @@ arma::vec set_scan_variables(int &Npara, int learnflag, netpara &para) {
 	arma::vec WGOC =  arma::join_cols(1.0*arma::zeros(1),  arma::logspace<arma::vec>(-1, 0.301, 20));
 	arma::vec SIGAMP =arma::logspace<arma::vec>(-1, 0.7 ,20);
 	arma::vec LAMBDA = arma::logspace<arma::vec>(0, 1.8451, 25);
-	arma::vec PHI  = arma::linspace<arma::vec>(0, M_PI, 20);
-	arma::vec AMPMOD  = arma::linspace<arma::vec>(-0.7, 0.7, Npara);
 	arma::vec SIGMALS  = {0.00001, 0.0001, 0.001, 0.01, 0.1};
 	arma::vec TSIM = {2, 4, 8, 10, 12, 15, 20, 25, 30, 40};
 	arma::vec G = arma::linspace<arma::vec>(0.05,0.95,19);
 	arma::vec ETA = arma::logspace<arma::vec>(-1, 2, 10);
 	arma::vec FCODING =arma::linspace<arma::vec>(0.01, 0.98, 20);
 	arma::vec SPALPHA =arma::logspace<arma::vec>(0, 2, 10);
-	//~ arma::vec RHOWFB = arma::join_cols( arma::tanh(arma::linspace(0,4,20)), 1.0*arma::ones(1));
 	arma::vec RHOWFB = arma::cos(arma::linspace(0,90,20)*M_PI/180.0);
 	arma::vec SIGAMPINTF =arma::logspace<arma::vec>(-2, 2 ,20);
 
@@ -86,14 +83,6 @@ arma::vec set_scan_variables(int &Npara, int learnflag, netpara &para) {
 		Npara=ETA.n_elem;
 		SCANPARA=ETA;
 	}
-	else if(learnflag==118){
-		Npara=PHI.n_elem;
-		SCANPARA=PHI;
-	}
-	else if(learnflag==119){
-		Npara=AMPMOD.n_elem;
-		SCANPARA=AMPMOD;
-	}
 	else if(learnflag==120){
 		Npara=SIGMALS.n_elem;
 		SCANPARA=SIGMALS;
@@ -106,7 +95,7 @@ arma::vec set_scan_variables(int &Npara, int learnflag, netpara &para) {
 		Npara=SPALPHA.n_elem;
 		SCANPARA=SPALPHA;
 	}
-	else if(learnflag==128 || learnflag==132){
+	else if(learnflag==128 ){
 		Npara=RHOWFB.n_elem;
 		SCANPARA=RHOWFB;
 	}

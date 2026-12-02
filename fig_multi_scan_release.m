@@ -194,12 +194,6 @@ elseif(learnflag==114)
 elseif(learnflag==117)
     X=parameters.Ngc;
     Xstr='N_{gc}';
-elseif(learnflag==118)
-    X=parameters.Phi1;
-    Xstr='\phi';
-elseif(learnflag==119)
-    X=parameters.Ampmod;
-    Xstr='Ampmod';
 elseif(learnflag==120)
     X=parameters.sigmaLS;
     Xstr='\sigma_{LS}';
