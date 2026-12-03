@@ -104,8 +104,8 @@ clean_outlier_Fig56=1;
 %     'log axis',[1e-1 1],'clean outliers',clean_outlier, 'RMSE','sineproduct',...
 %     'FM frac','stability','FM frac',FMfrac,'show max sine prod','save','Fig8_scans');
 
-%% Supplement
-%% figure S1 Floquet
+%% Extended data figure
+%% %% extended data figure 1 Floquet
 % fig_RNN_scan_release(Scan1D_Cx.LS.TANH.LAMB_RK.NCOMP1_g090,...
 %     'log axis',[1e-3 1],'clean outliers',clean_outlier, 'RMSE',...
 %     'Floquet','stability','Floquet frac',FMfrac,'Floquet frac','save','FigS1a','error distrb');
@@ -120,7 +120,7 @@ clean_outlier_Fig56=1;
 %     'log axis',[1e-3 1],'clean outliers',clean_outlier, 'RMSE',...
 %     'Floquet','stability','Floquet frac',FMfrac,'Floquet frac','save','FigS1d','error distrb');
 
-%% figure S1 fc scan Ncomp1 & Ncomp3
+%% %% extended data figure 1 fc scan Ncomp1 & Ncomp3
  % fig_multi_scan_release('data',Scan1D_tanh_SP.LS.FCloc_RK.Ncomp1.GOC075_mfstd_fixedGain_NU10_g090_sp20_correct,...
  %    'log axis',[1e-3 1],'clean outliers',clean_outlier, 'RMSE'...
  %    ,'stability','Floquet frac',FMfrac,'Floquet frac','save','figS1fc_row1');
@@ -129,10 +129,10 @@ clean_outlier_Fig56=1;
   %   'log axis',[1e-2 1],'clean outliers',clean_outlier, 'RMSE'...
   %   ,'stability','Floquet frac',FMfrac,'Floquet frac','save','figS1fc_row2');
 
- %% figure S2
+ %% %% extended data figure 2
  % fig_Wout_2S_1N_release('Nangle',[15 35 90],'plot 1D','vn',1.1);
 
- %% figure S3 scans Ncomp1 & Ncomp3 in linear RNN and comparison to DIM and CN
+ %% %% extended data figure 3 scans Ncomp1 & Ncomp3 in linear RNN and comparison to DIM and CN
  % fig_multi_scan_release('data',Scan1D_Cx.LS.LAMB_RK.NCOMP1_g090,...
  %     'log axis',[1e-4 1],'clean outliers',clean_outlier, 'RMSE','compact','save','S3row1');
  % compare_measures_release(Scan1D_Cx.LS.LAMB_RK.NCOMP1_g090);
@@ -141,7 +141,7 @@ clean_outlier_Fig56=1;
  %     'log axis',[1e-2 1],'clean outliers',clean_outlier, 'RMSE','compact','save','S3row2');
  % compare_measures_release(Scan1D_Cx.LS.LAMB_RK.NCOMP3_g090,'exclude','RMSE',0.90);
 
- %% figure S4: scans of individual network from figure 8, scan over omega
+ %% extended data figure 4: scans of individual network from figure 8, scan over omega
  % CTX=Scan1D_Cx.DELTA.TANH.LAMB_RK;
  % CEREB=Scan1D_tanh_SP.DELTA.LAMB_RK.Ncomp3;
 
@@ -180,7 +180,7 @@ clean_outlier_Fig56=1;
 %     'log axis',[1e-1 1],'clean outliers',clean_outlier, 'RMSE',...
 %     'sineproduct','FM frac','stability','FM frac',FMfrac,'save','FCloc040_fixG01_tD_tgcD_TL500_eta20LAM_sN5em3_Ngc1200');
 
-%% figure S4: scans of individual network from figure 8, scan over fc
+%% extended data figure 4: scans of individual network from figure 8, scan over fc
 % CEREB=Scan1D_tanh_SP.DELTA.FCLOC_RK.Ncomp3;
 % 
 % % noGoC RNN+FFL

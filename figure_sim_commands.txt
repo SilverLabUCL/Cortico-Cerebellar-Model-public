@@ -86,23 +86,23 @@ g) hetRNN+hettauFFL
 ./RNN+FFL.out --learnmode scan_lambda --Ncomp 3 --fc_avrg 0.4 --Nreal 50 --seed -1 --Floquet ON --tau_mode ON --taugc_mode HETERO --GoC_mode MFSD --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 1200 --delta_eta 20 --noise constant
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
-SUPPLEMENTARY FIGURES
+EXTENDED DATA FIGURES
 ------------------------------------------------------------------------------------------------------------------------------------------------
-Fig S1
+Extended data Fig S1
 ./RNN+FFL.out --learnmode scan_fcoding --Ncomp 1 --lambda 10 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
 ./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --GoC_mode MFSD --Floquet ON
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
-Fig S2 (matlab script)
+Extended data Fig S2 (matlab script)
 fig_Wout_2S_1N_release('Nangle',[15 35 90],'plot 1D','vn',1.1);
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
-Fig S3
+Extended data Fig S3
 ./RNN_only.out --learnmode scan_lambda --Ncomp 1 --Nreal 50 --seed -1 --Floquet OFF --activation_function linear
 ./RNN_only.out --learnmode scan_lambda --Ncomp 3 --Nreal 50 --seed -1 --Floquet OFF --activation_function linear
 
 ------------------------------------------------------------------------------------------------------------------------------------------------
-Fig S4 (coding level)
+Extended data Fig S4 (coding level)
 
 c) noGoC RNN+FFL
 ./RNN+FFL.out --learnmode scan_fcoding --Ncomp 3 --lambda 10 --Nreal 50 --seed -1 --Floquet ON --GoC_mode OFF --LRule DELTA --T_learn 500 --Ncx 300 --Ngc 300 --delta_eta 20 --noise constant

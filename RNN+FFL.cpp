@@ -344,7 +344,12 @@ int main (int argc, char* argv[]) {
 	// set GC thresholds and Gains
 	para.gain_vector=arma::ones<arma::vec>(para.Ngc)*para.GCgain;
 	para.threshold_vector=arma::ones<arma::vec>(para.Ngc)*para.GCthreshold;
-	para.Intf_weights=arma::zeros<arma::mat>(para.Ncx,para.Ncomp_intf);
+	if(para.intrfflag==2){
+		para.Intf_weights=arma::zeros<arma::mat>(para.Ngc,para.Ncomp_intf);
+	}
+	else{
+		para.Intf_weights=arma::zeros<arma::mat>(para.Ncx,para.Ncomp_intf);
+	}
 	time=0;
 	int tt=0;
 
