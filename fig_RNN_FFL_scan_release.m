@@ -1,6 +1,6 @@
 function [FFL, X]=fig_RNN_FFL_scan_release(data,varargin)
 
-trainflag=0; logYflag=0; traceflag=0; statsflag=0; paraflag=0; gainflag=0; 
+trainflag=0; logYflag=0; statsflag=0; paraflag=0; gainflag=0; 
 thresflag=0; medianflag=0; RMSEflag=0;floquetflag=0; floquetfracflag=0; ratioflag=0; dimflag=0;
 Wnormflag=0; condflag=0; Xangleflag=0;
 ERRoutlierflag=1; sNflag=0; anglesflag=0;angles_signal_noiseflag=0;angles_noise_noiseflag=0;normflag=0;
@@ -16,11 +16,7 @@ maxprang=60;
 %% read command line options
 argidx = 1;
 while argidx<=length(varargin)
-    if strcmpi( varargin{argidx}, 'show traces' ) || strcmpi( varargin{argidx}, 'traces' )
-        traceflag = 1;
-        tidx=varargin{argidx+1};
-        argidx=argidx+2;
-    elseif strcmpi( varargin{argidx}, 'show training' ) || strcmpi( varargin{argidx}, 'training' )
+    if strcmpi( varargin{argidx}, 'show training' ) || strcmpi( varargin{argidx}, 'training' )
         trainflag = 1;
         argidx=argidx+1;
     elseif strcmpi( varargin{argidx}, 'RMSE log axis' ) || strcmpi( varargin{argidx}, 'log axis' )
@@ -252,6 +248,9 @@ end
 %% extract learning performance, measures, stats etc.
 FFL=extract_stats_v3 (parameters,Npara,data,'cereb',outlthr);
 
+FFL.X=X;
+FFL.parameters=parameters;
+
 %% create labels for angles
 labels_str=strings((2*Ncomp+8),(2*Ncomp+8));
 for i=1:(2*Ncomp+10)
@@ -302,6 +301,7 @@ if(stabmarginflag==1)
         xintersect = findIntersect(X,FFL.FLOQUET_frac,xlinecutoff*ones(numel(X),1),xlogflag,0);
     end
 end
+FFL.xintersect=xintersect;
 
 %% figures
 FS=12;
@@ -767,123 +767,6 @@ if(Nflags>0)
 
 end
 
-%% plot traces
-if(traceflag)
-    tidx=unique(tidx);
-    tidx=tidx(tidx<=Npara);
-    if(~isempty(tidx))
-        FS=12;
-        nr=5;
-        nc=length(tidx);
-        sx=6*nc;
-        sy=5*nr;
-        time=data.time_test;
-        PC=data.PC_test;
-        target=data.target_test;
-
-        ftraces=figure;
-        set(ftraces,'papertype','A4','Units', 'centimeters', 'position', [10,40,sx,sy]);
-        tiledlayout(nr,nc,'TileSpacing','compact','Padding','compact');
-        k=1;
-        for i=tidx
-            xmin=min(data.time_test{i});
-            xmax=max(data.time_test{i})*1.05;
-
-            % average output
-            if(signalflag==2)
-                % when targets are different for each realisation choose
-                % random example traces
-                iex=randi([1, Nreal]);
-                PC_plot=PC{i}(:,iex);
-            else
-                PC_plot=mean(PC{i},2);
-            end
-
-            nexttile(k+4*nc);
-            hold on;
-            yyaxis left;
-            if(k==1)
-                ylabel('Avrg trace','FontSize',FS);
-            end
-            yyaxis right;
-            plot(time{i},PC_plot,'Color',cerebcolour*0.5);
-            xlim([xmin xmax]);
-            %         ylim([-ylimits ylimits]);
-            %         yticks([-1,0,1]);
-            set(gca, 'TickDir', 'out');box off;
-            set(gca,'FontSize',FS); set(gca, 'Color', 'None');
-
-            iex=randperm(Nreal);
-
-            % sample output 1
-            nexttile(k+nc);
-            hold on;
-            yyaxis left;
-            if(k==1)
-                ylabel('Sample trace','FontSize',FS);
-            end
-            yyaxis right;
-            plot(time{i},PC{i}(:,iex(1)),'Color',cerebcolour);
-            xlim([xmin xmax]);
-            %         ylim([-ylimits ylimits]);
-            %         yticks([-1,0,1]);
-            set(gca, 'TickDir', 'out');box off;
-            set(gca,'FontSize',FS); set(gca, 'Color', 'None');
-
-            % sample output 2
-            nexttile(k+2*nc);
-            hold on;
-            yyaxis left;
-            if(k==1)
-                ylabel('Sample trace','FontSize',FS);
-            end
-            yyaxis right;
-            plot(time{i},PC{i}(:,iex(2)),'Color',cerebcolour);
-            xlim([xmin xmax]);
-            %         ylim([-ylimits ylimits]);
-            ylim([-2 2]);
-            %         yticks([-1,0,1]);
-            set(gca, 'TickDir', 'out');box off;
-            set(gca,'FontSize',FS); set(gca, 'Color', 'None');
-
-            % sample output 3
-            hold on;
-            nexttile(k+3*nc);
-            yyaxis left;
-            if(k==1)
-                ylabel('Sample trace','FontSize',FS);
-            end
-            yyaxis right;
-            plot(time{i},PC{i}(:,iex(3)),'Color',cerebcolour);
-            xlim([xmin xmax]);
-            %         ylim([-ylimits ylimits]);
-            %         yticks([-1,0,1]);
-            set(gca, 'TickDir', 'out');box off;
-            set(gca,'FontSize',FS); set(gca, 'Color', 'None');
-
-            % target signal
-            nexttile(k);
-            plot(time{i},target{i}(:,1),'Color','k');
-            xlim([xmin xmax]);
-            %         ylim([-ylimits ylimits]);
-            yticks([-1,0,1]);
-            set(gca, 'TickDir', 'out');box off;
-            set(gca,'FontSize',FS); set(gca, 'Color', 'None');
-            if(k==1)
-                ylabel('Target signal','FontSize',FS);
-            end
-            if(sNflag && i==1)
-                title(['Npara = ' num2str(i) ', ' Xstr ' = ' num2str(0)],'FontSize',11);
-            else
-                % title(['Npara = ' num2str(i) ', ' Xstr ' = ' num2str(round(X(i),2))],'FontSize',11);
-                title([Xstr ' = ' num2str(round(X(i),2))],'FontSize',11);
-            end
-
-            k=k+1;
-        end
-    end
-end
-
 %% Error distributions figure
 if(ERRdistrbflag)
 
@@ -961,7 +844,7 @@ ERRoutlierflag=parameters.ERRoutlierflag;
 % get relevant data
 RMSE_test=Get_structs(data,typestring,'RMSE_test',parameters,1,Npara);
 RMSE_train=Get_structs(data,typestring,'RMSE_train',parameters,1,Npara);
-ANGLES=Get_structs(data,typestring,'Angles',parameters,100,Npara);
+ANGLES=Get_structs(data,typestring,'Angles',parameters,50,Npara);
 ANGLES_RAW=ANGLES;
 NORMS=Get_structs(data,typestring,'Norms',parameters,20,Npara);
 R=Get_structs(data,typestring,'R',parameters,8,Npara);

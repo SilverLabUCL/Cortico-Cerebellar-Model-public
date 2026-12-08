@@ -11,21 +11,14 @@ C++ simulation code and MATLAB analysis scripts accompanying the manuscript
 >
 > <details><summary>Open items checklist</summary>
 >
-> - [ ] Overview paragraph and model descriptions (Section 1)
-> - [ ] Full option lists of the MATLAB plotting scripts, or a pointer to header comments in the scripts (Section 8)
-> - [ ] Short usage notes or example calls for `merge_structs.m`, `fig_multi_bars_release.m`, `compare_measures_release.m` and `all_figures_release.m` (Section 8)
-> - [ ] Confirm the file name `compare_measures_release.m` (your note said `compare_measures_release_m`) (Sections 2 and 8)
-> - [ ] Confirm the file extensions of `nuRNN_*`/`nuFFL_*` and which program writes which output files (Section 7)
-> - [ ] Figure table: figure -> figshare data file -> MATLAB script (Section 9)
-> - [ ] Describe the plain-text data on figshare: file layout, columns, units, and which figure panel each file belongs to (Sections 9 and 10)
-> - [ ] UCL RDR (figshare) record: DOI, size, folder layout, where to download, and which data version matches which code release (Section 10)
-> - [ ] Confirm the data license (CC BY 4.0?) is the one used in the UCL RDR (Sections 10 and 15)
-> - [ ] Create the Zenodo (code) and UCL RDR (data) records following `ARCHIVING_GUIDE.md`, then add the DOIs to the README (Sections 10 and 16), `CITATION.cff` and `.zenodo.json`
+> - [ ] Overview paragraph: the scientific question and what the code does (Section 1)
+> - [ ] UCL RDR record: add the DOI; decide how the data versions relate to the code releases if the data change during revision (Section 10)
+> - [ ] Create the Zenodo (code) and UCL RDR (data) records following `ARCHIVING_GUIDE.md`, then add the DOIs to the README (Sections 10 and 16) and `.zenodo.json`
 > - [ ] Publish the GitHub release `v1.0.0` and fill in its commit hash (Section 16)
 > - [ ] Check the journal's policy on code availability (is a GitHub link enough, or is an archived copy with a DOI required?) (Section 16)
 > - [ ] Paper title, authors, DOIs, BibTeX, contact, funding (Sections 1, 16, 17)
-> - [ ] Fill in `CITATION.cff` (used by GitHub's "Cite this repository" button)
-> - [ ] Optional / low priority: reference output and check script (Section 6)
+> - [ ] Low priority: usage notes for the other MATLAB scripts and option lists of the plotting scripts (Section 8)
+> - [ ] Optional / low priority: reference output and check script (Section 6); expected size of numerical differences across machines (Section 12)
 > </details>
 
 ---
@@ -58,15 +51,15 @@ Do not repeat the methods; refer to the paper.]
 
 The repository contains:
 
-- two C++ programs that simulate [DESCRIBE MODEL CLASSES]:
-  - `RNN_only.cpp`: [one-line description of the architecture]
-  - `RNN+FFL.cpp`: [one-line description; spell out FFL]
+- two C++ programs that simulate recurrent neural network (RNN) models without and with a feed-forward layer (FFL):
+  - `RNN_only.cpp`: the RNN alone
+  - `RNN+FFL.cpp`: the RNN combined with a feed-forward layer (FFL)
 - MATLAB scripts that load the simulation output, compute statistics and generate the figures (`all_figures_release.m` documents the MATLAB commands used to create the paper figures),
 - a text file (`figure_sim_commands.txt`) listing the console commands for the simulations of each figure in the paper,
 - a Dockerfile that builds a ready-to-run environment with all dependencies.
 
 The repository does not contain the raw simulation output of the paper. The processed data
-behind each figure are archived on figshare (see [Data availability](#10-data-availability)).
+behind each figure are available in the UCL Research Data Repository (see [Data availability](#10-data-availability)).
 
 ## 2. Repository structure
 
@@ -265,7 +258,7 @@ files are plain text.
 | `parameters.json` | JSON | all simulation parameters |
 | `flags.json` | JSON | all flags (the flag `learnflag` tells the MATLAB scripts whether the output is a single simulation or a sweep) |
 | `nuRNN_test`, `nuRNN_openloop` | text | RNN population firing rates from the test phase and from an open-loop phase |
-| `nuFFL_test`, `nuFFL_openloop` | text | the same for the FFL population **[CONFIRM: file extensions, and which files `RNN_only` writes]** |
+| `nuFFL_test`, `nuFFL_openloop` | text | the same for the FFL population (written only by `RNN+FFL.out`) |
 | `parameter_1/` (`parameter_i/` in sweeps) | | one folder per parameter set, see below |
 
 **`parameter_1/` (`parameter_i/`)**: for each network realisation (`Nreal`):
@@ -275,7 +268,7 @@ files are plain text.
 | `targets.json` | JSON | target signals |
 | `stats.json` | JSON | network firing-rate statistics |
 | `measures.json` | JSON | network representational measures |
-| `RNNoutput_test.dat`, `FFLoutput_test.dat` | text | test-phase readout neuron activity (RNN and FFL). Written in single simulations; in sweeps only with `--ROwrite ON` |
+| `RNNoutput_test.dat`, `FFLoutput_test.dat` | text | test-phase readout neuron activity of the RNN (`RNNoutput_test.dat`) and of the FFL (`FFLoutput_test.dat`, written only by `RNN+FFL.out`). Written in single simulations; in sweeps only with `--ROwrite ON` |
 | `weights_single_trial.json` | JSON | network connectivity (recurrent weights, readout weights, etc.) together with single-unit time constants, gains and thresholds, from a single trial. Written **only in single simulations** (`parameter_1/`), not in parameter sweeps |
 
 Each new run overwrites all content from previous simulations in this folder.
@@ -302,7 +295,7 @@ Learning Toolbox.
 | `fig_Wout_2S_1N_release.m` | Recreates **Extended Data Fig. 2**. It is called in `all_figures_release.m` and needs no external input (no simulation output is required). |
 | `fig_multi_bars_release.m` | Generates the **bar plots in Fig. 8**. |
 | `compare_measures_release.m` | Generates the **linear regression plots in Extended Data Fig. 3**. |
-| `merge_structs.m` | Merges MATLAB structs containing simulation results from **multiple batches** (useful when long simulations have to be split up). |
+| `merge_structs.m` | Merges two MATLAB structs containing **parameter sweeps**, for example from multiple batches (useful when long simulations have to be split up). It checks that the structs are compatible and updates `Nreal`, `Nreal_indv` and `RNseed` in `Sout.parameters`. |
 | `all_figures_release.m` | Documents the **MATLAB commands that were used to create the paper figures** from the simulation structs. It needs the structs generated from the raw simulation data and is not meant to run out of the box (see [Section 9](#9-reproducing-the-paper)). |
 | `findIntersect.m` | Helper routine used by the plotting scripts to find the stability margins obtained from the Floquet analysis. |
 
@@ -345,11 +338,18 @@ fig_RNN_FFL_scan_release(MAT_STRUCT, 'RMSE log axis', [1e-3 1], 'RMSE', 'norms',
 fig_multi_scan_release('data', MAT_STRUCT_1, MAT_STRUCT_2, 'RMSE log axis', [1e-3 1], 'RMSE', 'norms', 'sine product');
 ```
 
-> **TODO:** either list all options of the plotting scripts here or point to a header comment
-> in each script.
+**Merge two parameter sweeps** (for example from two simulation batches):
 
-> **TODO:** add a short example call (or a description of the arguments) for `merge_structs.m`,
-> `fig_multi_bars_release.m` and `compare_measures_release.m`.
+```matlab
+Sout = merge_structs(S1, S2);
+```
+
+`S1` and `S2` are structs containing parameter sweeps and `Sout` combines both. The function checks that
+`S1` and `S2` are compatible and writes the appropriately updated fields `Nreal`, `Nreal_indv` and `RNseed`
+to `Sout.parameters`.
+
+The exact calls used to create the paper figures, with all the options used there, are listed in
+`all_figures_release.m`.
 
 ## 9. Reproducing the paper
 
@@ -363,21 +363,12 @@ The file **`figure_sim_commands.txt`** lists the console commands used for the s
 each figure in the paper. If a long simulation was split into several batches, the resulting
 structs can be combined with `merge_structs.m`.
 
-| Figure | Data (figshare) | MATLAB script |
-|---|---|---|
-| Fig. 1 | [file] | [script] |
-| Fig. 3 | [file] | [script] |
-| ... | ... | ... |
-| Fig. 8 | [file] | [script]; bar plots: `fig_multi_bars_release.m` |
-| Extended Data Fig. 3 | [file] | `compare_measures_release.m` |
-| Suppl. Fig. 2 | – (no input needed) | `fig_Wout_2S_1N_release.m` |
-
 There are two ways to proceed:
 
-- **(a) Use the processed data (fast).** Download the processed plain-text data from figshare
-  ([Section 10](#10-data-availability)). The files contain the data shown in the figures and can be
-  used to plot them with any plotting tool **[TODO: describe the file layout and whether a plotting script is provided]**.
-  No C++ compilation and no MATLAB are needed.
+- **(a) Use the processed data (fast).** Download the processed plain-text data from the UCL Research Data
+  Repository ([Section 10](#10-data-availability)). The files contain the data shown in the figures and are
+  described on the repository page; they can be plotted with any plotting tool. No C++ compilation and no
+  MATLAB are needed.
 - **(b) Rerun the simulations (slow).** Compile the programs (or use the Docker image), run the
   relevant commands from `figure_sim_commands.txt`, load the output with `read_simulations_release.m` (merging batches with
   `merge_structs.m` if needed), and run the corresponding commands from `all_figures_release.m`. Expect runtimes of up to several hours per figure
@@ -385,13 +376,11 @@ There are two ways to proceed:
 
 ## 10. Data availability
 
-The processed data used to generate the figures are archived on figshare at
-**[https://doi.org/[FIGSHARE DOI]](https://doi.org/[FIGSHARE DOI])** (license: CC BY 4.0 **[CONFIRM]**).
+The processed data used to generate the figures are available in the UCL Research Data Repository
+(UCL RDR, which runs on figshare) at **https://doi.org/[UCL RDR DOI]** (license: CC BY 4.0).
 
-- **Contents:** the processed data underlying the figures, in plain-text format. Raw simulation output is *not* included, which is why `all_figures_release.m` documents the figure commands rather than running out of the box ([Section 9](#9-reproducing-the-paper)).
-- **File format:** [TODO: describe the file layout, e.g. one folder per figure, columns and units]
-- **Size:** [TODO]
-- **Download and placement:** [TODO: how to download the archive and how its files are organised]
+- **Contents:** the processed data underlying the figures, in plain-text format. The files and their layout are described on the repository page. Raw simulation output is *not* included, which is why `all_figures_release.m` documents the figure commands rather than running out of the box ([Section 9](#9-reproducing-the-paper)).
+- **Random number seeds:** the data record also contains the random number seeds used for the simulations (`RNseed`) and the number of repetitions per seed (`Nreal_indv`).
 - **Versions:** [TODO: state which version of the data record matches which code release
   (release tag), and which version DOI to cite for the exact data used in the paper]
 
@@ -416,7 +405,11 @@ Disk space: small; the whole repository including the simulated data is typicall
 
 ## 12. Reproducibility notes
 
-- Results are deterministic given a random number seed (`--seed`).
+- Results are deterministic given a random number seed (`--seed`); `--seed -1` is a fixed seed
+  and gives the same output on every run on a given machine.
+- The random number seeds and the number of repetitions per seed used for the paper simulations are stored
+  in the data record ([Section 10](#10-data-availability)) as `RNseed` and `Nreal_indv`. `merge_structs.m`
+  keeps these fields (and `Nreal`) up to date when sweeps from several batches are merged.
 - The simulation results obtained with the Docker image match those from the native Ubuntu 24.04
   installation described in [Section 3](#3-requirements).
   
@@ -474,11 +467,11 @@ MAT_STRUCT = read_simulations_release('results/');
 
 - **Code:** MIT (see [`LICENSE`](LICENSE)). The bundled `headers/json.hpp` is from
   [nlohmann/json](https://github.com/nlohmann/json) (MIT license).
-- **Data on figshare:** CC BY 4.0.
+- **Data in the UCL Research Data Repository:** CC BY 4.0.
 
 ## 16. How to cite
 
-If you use this code or data, please cite the paper, the code release and the data:
+If you use this code or data, please cite the paper:
 
 ```bibtex
 @article{[KEY],
@@ -490,5 +483,7 @@ If you use this code or data, please cite the paper, the code release and the da
 }
 ```
 
-Code: https://github.com/LAB/REP, release [v1.0.0] (commit [COMMIT HASH])
-Data (figshare): [figshare DOI]
+The exact versions used in the paper:
+
+- Code: https://github.com/LAB/REP, release [v1.0.0] (commit [COMMIT HASH])
+- Data (UCL RDR): [UCL RDR DOI]

@@ -141,6 +141,7 @@ for i=1:NS
     else
         NET{i}=extract_stats_v3 (alldata{i}.parameters,Npara(i),alldata{i},'cereb',outlthr);
     end
+    NET{i}.parameters=alldata{i}.parameters;
 end
 
 %% set parameters
@@ -242,6 +243,10 @@ if(length(alldata{minidx}.simcount)<Nreal*Npara)
     X=X(1:Npara);
 end
 
+for i=1:NS
+    NET{i}.X=X;
+end
+
 %% uses angles as x-axis
 if(Xangleflag==1)
     if(Xangleidx(2)>Xangleidx(1))
@@ -267,6 +272,10 @@ if(Xangleflag==1)
 
     xlogflag=0;
     sNflag=0;
+
+    for i=1:NS
+        NET{i}.X=X;
+    end
 end
 
 %% find idx of maximum sine product
@@ -648,7 +657,7 @@ ERRoutlierflag=parameters.ERRoutlierflag;
 % get relevant data
 RMSE_test=Get_structs(data,typestring,'RMSE_test',parameters,1,Npara);
 RMSE_train=Get_structs(data,typestring,'RMSE_train',parameters,1,Npara);
-ANGLES=Get_structs(data,typestring,'Angles',parameters,100,Npara);
+ANGLES=Get_structs(data,typestring,'Angles',parameters,50,Npara);
 ANGLES_RAW=ANGLES;
 NORMS=Get_structs(data,typestring,'Norms',parameters,20,Npara);
 R=Get_structs(data,typestring,'R',parameters,8,Npara);

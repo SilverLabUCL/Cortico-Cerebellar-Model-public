@@ -730,7 +730,7 @@ ERRoutlierflag=parameters.ERRoutlierflag;
 % get relevant data
 RMSE_test=Get_structs(data,typestring,'RMSE_test',parameters,1,Npara);
 RMSE_train=Get_structs(data,typestring,'RMSE_train',parameters,1,Npara);
-ANGLES=Get_structs(data,typestring,'Angles',parameters,100,Npara);
+ANGLES=Get_structs(data,typestring,'Angles',parameters,50,Npara);
 ANGLES_RAW=ANGLES;
 NORMS=Get_structs(data,typestring,'Norms',parameters,20,Npara);
 DIM=Get_structs(data,typestring,'DIM',parameters,1,Npara);
